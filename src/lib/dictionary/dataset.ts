@@ -1,13 +1,13 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { isDictionaryIdentifier } from "./identifiers";
-import type { DatasetMetadata, DictionaryEntry } from "./types";
+import { isDictionaryIdentifier } from "./identifiers.ts";
+import type { DatasetMetadata, DictionaryEntry } from "./types.ts";
 import {
   validateDatasetMetadata,
   validateDictionaryEntries,
   type ValidationResult,
-} from "./validation";
+} from "./validation.ts";
 
 export interface DictionaryDataset {
   entries: DictionaryEntry[];
@@ -20,7 +20,15 @@ const canonicalDirectory = fileURLToPath(
 );
 
 async function readJson(file: string): Promise<unknown> {
-  const text = await readFile(file, "utf8");
+  const bytes = await readFile(file);
+  let text: string;
+  try {
+    text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
+      bytes,
+    );
+  } catch (error) {
+    throw new Error(`${file}: expected valid UTF-8`, { cause: error });
+  }
   try {
     return JSON.parse(text) as unknown;
   } catch (error) {

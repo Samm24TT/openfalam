@@ -59,8 +59,8 @@ boundary and calendar date validation.
 
 The schemas define field presence, value shapes, allowed categories, and
 minimum example coverage. The validator asserts calendar validity using the
-date format. Later checks will enforce ID uniqueness, date ordering, UTF-8 and
-NFC, and agreement between metadata and the entries array. Stable IDs across
-releases also require review against prior releases. Linguistic accuracy,
-original or authorized provenance, category fit, and owner verification
-remain human review decisions.
+date format. The [canonical dataset command](DICTIONARY_VALIDATION.md#validate-the-canonical-dataset)
+also checks UTF-8, NFC, date ordering, identifier conflicts and uniqueness,
+and metadata count agreement. Stable IDs across releases require review
+against prior records. Linguistic accuracy, provenance, category fit, and
+owner verification remain human review decisions.

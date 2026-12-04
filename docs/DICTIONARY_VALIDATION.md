@@ -35,5 +35,42 @@ Keep the validator in development and build-time code. App routes currently
 use none of the validation tooling. For application types, use type-only
 imports from `src/lib/dictionary/types.ts`.
 
-Cross-record ID uniqueness, timestamp ordering, NFC, metadata count
-agreement, and linguistic verification remain separate checks.
+## Validate the canonical dataset
+
+Run from the repository root:
+
+```sh
+pnpm data:validate
+```
+
+The command loads the canonical files through the Node.js dataset loader.
+It checks UTF-8 and JSON parsing, validates entries and metadata against the
+existing schemas, and checks that the retired registry is an array of nonblank
+opaque IDs. Structural checks require `reviewStatus: "verified"` and valid
+calendar dates. The empty dataset is valid during development. The target of
+100–200 verified entries applies to MVP release acceptance.
+
+After structural validation succeeds, the integrity checker reports:
+
+- Duplicate IDs across active entries and senses and within the retired registry.
+- Active IDs that also appear in the retired registry.
+- An entry count that differs from the length of the entries array.
+- Non-NFC headwords, variants, definitions, glosses, and Falam or English examples.
+- An `updatedAt` date earlier than its entry's `createdAt` date.
+
+The same headword can appear on distinct entries with different IDs. The
+command reports all discovered integrity errors in one run and exits with a
+nonzero status on failure. The existing required **Verify** job runs the command
+before the production build. The public site stays independent of the loader.
+
+To resolve errors, open the named file and follow the reported field path.
+For collisions, compare the reported records and preserve established IDs.
+Resolve registry conflicts with the maintainer using the prior dataset and
+retirement history. For spelling or example changes, confirm the correct text
+with the owner. Rerun the command after the reviewed correction.
+
+Technical validity establishes structure and current-snapshot consistency.
+The owner still verifies linguistic accuracy, provenance, and CC0 eligibility.
+A snapshot can detect active/retired conflicts. Historical ID preservation
+and unauthorized deletion require comparing the change with earlier entries
+and retirement records.

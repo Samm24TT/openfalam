@@ -1,9 +1,9 @@
 import type { ErrorObject, ValidateFunction } from "ajv";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
-import metadataSchema from "../../../data/metadata.schema.json";
-import entriesSchema from "../../../data/schema.json";
-import type { DatasetMetadata, DictionaryEntry } from "./types";
+import metadataSchema from "../../../data/metadata.schema.json" with { type: "json" };
+import entriesSchema from "../../../data/schema.json" with { type: "json" };
+import type { DatasetMetadata, DictionaryEntry } from "./types.ts";
 
 export interface ValidationIssue {
   path: string;
