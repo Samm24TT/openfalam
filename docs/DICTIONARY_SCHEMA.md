@@ -3,8 +3,8 @@
 [Entries schema](../data/schema.json) defines the canonical `entries.json`
 array. [Metadata schema](../data/metadata.schema.json) defines the companion
 `metadata.json` release record. Both use JSON Schema Draft 2020-12. These files
-define the data contract. Production entries and release metadata are created
-in later tasks.
+define the data contract. The [dataset guide](DICTIONARY_DATASET.md) describes
+the initialized metadata, empty entries array, and retired-ID registry.
 
 ## Entries
 

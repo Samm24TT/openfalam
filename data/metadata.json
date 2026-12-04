@@ -1,0 +1,9 @@
+{
+  "name": "OpenFalam Dictionary",
+  "version": "0.1.0",
+  "schemaVersion": "1.0.0",
+  "sourceLanguage": "cfm",
+  "targetLanguage": "en",
+  "license": "CC0-1.0",
+  "entryCount": 0
+}
