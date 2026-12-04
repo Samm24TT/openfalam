@@ -23,6 +23,9 @@ Distinct lexemes may share a headword. Related meanings of the same lexeme
 belong in separate senses within one entry. Store text as UTF-8 in Unicode NFC
 and preserve verified spelling, punctuation, and diacritics.
 
+See [dictionary text and identifiers](DICTIONARY_TEXT_AND_IDS.md) for
+search normalization, stored NFC checks, and identifier preservation.
+
 ## Senses and examples
 
 | Field          | Required | Meaning and constraint                                                                                                                      |
