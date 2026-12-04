@@ -1,0 +1,38 @@
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+.next/
+out/
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Testing
+coverage/
+playwright-report/
+test-results/
+
+# Logs
+*.log
+
+# TypeScript
+*.tsbuildinfo
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+
+# Other package manager lockfiles
+package-lock.json
+yarn.lock
+bun.lock
+bun.lockb
