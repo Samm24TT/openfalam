@@ -1,8 +1,8 @@
 # Linguistic data contract
 
-Status: Approved core requirements; remaining linguistic conventions pending.
+Status: Core requirements and MVP part-of-speech categories approved.
 
-Canonical files: entries.json (array), metadata.json (object), schema.json (JSON Schema). UTF-8, NFC. No invented Falam examples in production. The following is a field specification, not an implemented schema.
+Canonical files: entries.json (array), metadata.json (object), schema.json (JSON Schema). UTF-8, NFC. No invented Falam examples in production. The [implemented schema contract](DICTIONARY_SCHEMA.md) documents the JSON Schema files and their constraints.
 
   ----------------------------------------------------------------------------------------------
   Field                     Type                    Rule
@@ -40,10 +40,22 @@ Canonical files: entries.json (array), metadata.json (object), schema.json (JSON
   createdAt / updatedAt     string                  ISO calendar dates; updated \>= created
   ----------------------------------------------------------------------------------------------
 
-Proposed POS: noun, verb, adjective, adverb, pronoun, adposition, conjunction, interjection, determiner, numeral, particle, other. Review with Falam speaker before freezing.
+## Approved parts of speech
+
+The owner approved these exact lowercase categories for the MVP. Assign the
+part of speech at the sense level:
+
+`noun`, `verb`, `adjective`, `adverb`, `pronoun`, `adposition`,
+`conjunction`, `interjection`, `determiner`, `numeral`, `particle`, `other`.
+
+Use `other` only when no approved category is appropriate for a verified
+sense. Changes to the enum require explicit review and appropriate schema
+versioning.
+
+## Metadata and review
 
 Metadata: name, version, schemaVersion, sourceLanguage (cfm), targetLanguage (en), license (CC0-1.0), entryCount. Entry count computed from canonical data. Application and dataset versions independent; schema breaking changes require major schema version and migration notes.
 
-Homographs allowed; duplicate IDs forbidden. Distinct senses remain attached to their entry. Draft submissions live in issues/PRs, not published data. CI checks required fields, nonempty strings, enum values, ID uniqueness, date validity, metadata count and verified status. Human review verifies actual accuracy and provenance; a status string alone is not proof.
+Homographs allowed; duplicate IDs forbidden. Distinct senses remain attached to their entry. Draft submissions live in issues/PRs, not published data. Planned dataset checks cover required fields, nonempty strings, enum values, ID uniqueness, date validity, metadata count and verified status. Human review verifies actual accuracy and provenance; a status string alone is not proof.
 
-Approved: standard written Falam, verified alternative spellings within scope, multiple senses, at least one verified bilingual example per entry, personal owner review, and authoritative JSON Schema. Remaining questions: orthographic conventions, POS taxonomy, homograph policy and collation. Enforce entry-wide example coverage with schema or integrity checks; human review confirms accuracy.
+Approved: standard written Falam, verified alternative spellings within scope, multiple senses, at least one verified bilingual example per entry, personal owner review, and authoritative JSON Schema. Distinct homographs use separate entries. Further orthographic conventions and collation remain pending. Enforce entry-wide example coverage with schema or integrity checks; human review confirms accuracy.

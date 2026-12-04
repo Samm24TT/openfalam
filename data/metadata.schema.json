@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenFalam dataset metadata",
+  "description": "The shape of a metadata.json release record, separate from the application version.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "version",
+    "schemaVersion",
+    "sourceLanguage",
+    "targetLanguage",
+    "license",
+    "entryCount"
+  ],
+  "properties": {
+    "name": {
+      "$ref": "#/$defs/nonBlankText"
+    },
+    "version": {
+      "$ref": "#/$defs/nonBlankText",
+      "description": "Version of the dictionary dataset release."
+    },
+    "schemaVersion": {
+      "$ref": "#/$defs/nonBlankText",
+      "description": "Version of the schema contract used by this release."
+    },
+    "sourceLanguage": {
+      "const": "cfm"
+    },
+    "targetLanguage": {
+      "const": "en"
+    },
+    "license": {
+      "const": "CC0-1.0"
+    },
+    "entryCount": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Count of records in the matching entries.json array."
+    }
+  },
+  "$defs": {
+    "nonBlankText": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  }
+}
