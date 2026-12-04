@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenFalam dictionary entries",
+  "description": "The canonical array of owner-verified entries for publication.",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/entry"
+  },
+  "$defs": {
+    "nonBlankText": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "calendarDate": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "format": "date"
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "headword",
+        "language",
+        "senses",
+        "provenance",
+        "reviewStatus",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonBlankText",
+          "description": "Stable, opaque entry identifier. Distinct homographs have distinct IDs."
+        },
+        "headword": {
+          "$ref": "#/$defs/nonBlankText",
+          "description": "Verified standard written Falam spelling in NFC."
+        },
+        "language": {
+          "const": "cfm"
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonBlankText"
+          },
+          "description": "Verified alternative spellings within standard written Falam."
+        },
+        "senses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sense"
+          },
+          "minItems": 1,
+          "contains": {
+            "type": "object",
+            "required": ["examples"],
+            "properties": {
+              "examples": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "reviewStatus": {
+          "const": "verified"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/calendarDate"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/calendarDate"
+        }
+      }
+    },
+    "sense": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "partOfSpeech", "definition", "glosses"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonBlankText",
+          "description": "Stable sense identifier, unique across all entries."
+        },
+        "partOfSpeech": {
+          "enum": [
+            "noun",
+            "verb",
+            "adjective",
+            "adverb",
+            "pronoun",
+            "adposition",
+            "conjunction",
+            "interjection",
+            "determiner",
+            "numeral",
+            "particle",
+            "other"
+          ],
+          "description": "Use other only when no approved category is appropriate for a verified sense."
+        },
+        "definition": {
+          "$ref": "#/$defs/nonBlankText",
+          "description": "Original explanation of the sense in English."
+        },
+        "glosses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonBlankText"
+          },
+          "minItems": 1,
+          "description": "Searchable English equivalents for this sense."
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bilingualExample"
+          }
+        }
+      }
+    },
+    "bilingualExample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["falam", "english"],
+      "properties": {
+        "falam": {
+          "$ref": "#/$defs/nonBlankText"
+        },
+        "english": {
+          "$ref": "#/$defs/nonBlankText"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceType"],
+      "properties": {
+        "sourceType": {
+          "enum": ["original", "authorized"]
+        },
+        "sourceRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/nonBlankText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "sourceType": {
+            "const": "authorized"
+          }
+        },
+        "required": ["sourceType"]
+      },
+      "then": {
+        "required": ["sourceRef"],
+        "properties": {
+          "sourceRef": {
+            "$ref": "#/$defs/nonBlankText"
+          }
+        }
+      }
+    }
+  }
+}
