@@ -47,5 +47,5 @@ when editing a record. Keep every retired identifier reserved.
 
 Reservations apply only to callers sharing that in-memory set. Independent
 contributors and processes may hold different snapshots and cannot see one
-another's reservations. Persistent registry management and dataset-wide
-integrity enforcement are deferred to later M2 tasks.
+another's reservations. The [dataset guide](DICTIONARY_DATASET.md#reserving-and-retiring-identifiers) describes how to load and update the persistent registry. Dataset-wide
+integrity enforcement is deferred to M2-06.
