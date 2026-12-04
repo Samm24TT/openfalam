@@ -49,12 +49,15 @@ entries array. Breaking schema changes require a major schema version and
 migration notes. Changes to the part-of-speech enum also require explicit
 review and appropriate schema versioning.
 
+The [validation guide](DICTIONARY_VALIDATION.md) describes the TypeScript
+boundary and calendar date validation.
+
 ## Checks beyond the schema
 
 The schemas define field presence, value shapes, allowed categories, and
-minimum example coverage. Later checks will enforce ID uniqueness, calendar
-validity and date ordering, UTF-8 and NFC, and agreement between metadata
-and the entries array. JSON Schema's date format needs format assertion
-enabled in the validator. Stable IDs across releases also require review of
-changes against prior releases. Linguistic accuracy, original or authorized
-provenance, category fit, and owner verification remain human review decisions.
+minimum example coverage. The validator asserts calendar validity using the
+date format. Later checks will enforce ID uniqueness, date ordering, UTF-8 and
+NFC, and agreement between metadata and the entries array. Stable IDs across
+releases also require review against prior releases. Linguistic accuracy,
+original or authorized provenance, category fit, and owner verification
+remain human review decisions.
