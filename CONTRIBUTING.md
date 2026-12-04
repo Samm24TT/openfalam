@@ -31,6 +31,17 @@ git diff --check
 Use `pnpm format` to fix formatting. Add or update focused tests when changing
 behavior.
 
+## Protected main branch
+
+Submit changes to `main` through a pull request. Before squash-merging, update
+the branch with the latest `main`, pass the GitHub Actions **Verify** check,
+and resolve review conversations. A separate approving review is optional
+while the project has one active maintainer.
+
+The rule applies to administrators and keeps the history linear. Force pushes
+and deletion of `main` are disabled. GitHub Pages deployment runs after
+verification of a push to `main`.
+
 ## Contribution rights and licenses
 
 By submitting a contribution for inclusion, you confirm that you have the
