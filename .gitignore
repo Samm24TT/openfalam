@@ -36,3 +36,6 @@ package-lock.json
 yarn.lock
 bun.lock
 bun.lockb
+
+# Next.js generated types
+next-env.d.ts
