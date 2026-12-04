@@ -30,3 +30,16 @@ Definition of done per issue: acceptance criteria met, tests updated, docs updat
 
 ## M0 checkpoint (2026-12-04)
 Core linguistic and package-manager decisions approved. Final document review and remaining linguistic conventions are pending. Git, Node.js and pnpm availability confirmed by owner; exact versions and hosting compatibility remain M1 checks. No application implementation has begun.
+
+## M2 checkpoint
+
+Completed the dataset foundation with the protected merge of PR #12. The
+canonical dataset and retired ID registry remain empty and pass
+`pnpm data:validate`. Main CI and GitHub Pages deployment passed. Verified
+linguistic entries remain pending owner review before release.
+
+Current-snapshot validation checks ID consistency. Historical preservation and
+retirement still require comparison with prior snapshots. The contribution
+templates are on the default branch, with interactive rendering still to be
+verified. ESLint 9 migration remains tracked in
+[technical debt](../TECHNICAL_DEBT.md).
