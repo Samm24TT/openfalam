@@ -1,0 +1,3 @@
+# Preserve the official Creative Commons legal texts byte for byte.
+/data/LICENSE -text
+/docs/LICENSE -text whitespace=-blank-at-eof
