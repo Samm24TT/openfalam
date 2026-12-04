@@ -18,7 +18,7 @@ entry IDs even when their normalized keys are identical.
 The builder calls the existing [search normalization utility](DICTIONARY_TEXT_AND_IDS.md#search-keys-and-stored-text).
 It applies Unicode NFC, edge trimming, and locale-independent lowercase
 conversion. Punctuation, diacritics, and internal whitespace are preserved.
-Future query execution should normalize query text with the same utility.
+Falam query execution uses the same utility for the raw query.
 Use the original records for display.
 
 The index preserves input entry, sense, and field order and returns empty
@@ -28,5 +28,26 @@ leaves the input unchanged and uses browser-compatible TypeScript and
 JavaScript. Filesystem access and validation stay in the existing
 [dataset tooling](DICTIONARY_DATASET.md#loading-and-validation).
 
-This milestone defines index construction and result contracts. Classification
-of a query, ranking, blank-query behavior, and UI integration are later work.
+## Falam–English lookup
+
+Call `searchFalamToEnglish(index, rawQuery)` from
+`src/features/dictionary/falam-search.ts`. It normalizes the query once and
+returns an empty array for a blank query, an empty index, or a query that
+matches no Falam key. Only the headword and alternative spelling keys are
+searched.
+
+Each matching key receives its strongest classification:
+
+1. `exact` when the normalized key equals the normalized query.
+2. `prefix` when a longer key starts with the query.
+3. `substring` when the query occurs elsewhere in the key.
+
+Each result has `direction: "falam-to-english"`, `entryId`, and
+`match`. Resolve that reference against the original entries for display.
+Matching keys are returned in index order, with the headword before its
+variants. An entry can appear more than once if multiple keys match. All
+classifications are retained for later ranking and entry-level deduplication.
+Distinct homographs keep separate IDs.
+
+English–Falam execution, final ranking, deduplication, and the search UI
+remain separate work.
