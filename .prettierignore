@@ -1,0 +1,17 @@
+# Project documentation and managed instructions
+/docs/
+/README.md
+/AGENTS.md
+/TECHNICAL_DEBT.md
+
+# Generated files and build outputs
+/.next/
+/out/
+/build/
+/dist/
+/coverage/
+/playwright-report/
+/test-results/
+/next-env.d.ts
+*.tsbuildinfo
+/pnpm-lock.yaml
