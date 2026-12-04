@@ -1,0 +1,46 @@
+name: Dictionary entry correction
+description: Correct an entry or propose a new sense or alternative spelling.
+title: "[Correction]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        GitHub issues are public. Read the [linguistic contribution guide](https://github.com/Samm24TT/openfalam/blob/main/docs/LINGUISTIC_CONTRIBUTIONS.md). Keep contact details, identity documents, and private information out of the issue.
+  - type: input
+    id: affected-entry
+    attributes:
+      label: Affected entry
+      description: Provide the headword and, if known, an entry ID, entry link, or previous issue. For a shared spelling, identify the meaning you intend.
+    validations:
+      required: true
+  - type: input
+    id: affected-sense
+    attributes:
+      label: Affected sense
+      description: Optional. Give a sense ID or describe the current meaning.
+  - type: textarea
+    id: proposed-change
+    attributes:
+      label: Proposed correction or addition
+      description: Identify the current and proposed text. For each new sense, provide its approved part of speech, an original English definition, and one or more glosses.
+    validations:
+      required: true
+  - type: textarea
+    id: bilingual-examples
+    attributes:
+      label: New or corrected bilingual examples
+      description: Give each Falam sentence and its English translation, and identify its sense. Complete this field if the change would otherwise leave the entry without a bilingual example.
+  - type: textarea
+    id: rationale-and-provenance
+    attributes:
+      label: Reason and provenance
+      description: Explain the correction. For any new material, describe its source and whether it is original or authorized. Give a public source reference and rights information for authorized content.
+    validations:
+      required: true
+  - type: checkboxes
+    id: cc0-rights
+    attributes:
+      label: Rights to submit under CC0 1.0
+      options:
+        - label: I created the linguistic content or have documented rights to dedicate it under CC0 1.0.
+          required: true

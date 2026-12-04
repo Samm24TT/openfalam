@@ -1,0 +1,57 @@
+name: New dictionary entry
+description: Propose an original or authorized entry in standard written Falam.
+title: "[Entry]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        GitHub issues are public. Read the [linguistic contribution guide](https://github.com/Samm24TT/openfalam/blob/main/docs/LINGUISTIC_CONTRIBUTIONS.md). Keep contact details, identity documents, and private information out of the issue.
+  - type: input
+    id: headword
+    attributes:
+      label: Standard written Falam headword
+      description: Preserve spelling, punctuation, and diacritics.
+    validations:
+      required: true
+  - type: textarea
+    id: senses
+    attributes:
+      label: Senses and English meanings
+      description: List each sense separately with its approved part of speech, an original English definition, and one or more English glosses.
+    validations:
+      required: true
+  - type: textarea
+    id: bilingual-examples
+    attributes:
+      label: Bilingual examples
+      description: Include at least one Falam sentence with its English translation. Identify the sense it illustrates.
+    validations:
+      required: true
+  - type: textarea
+    id: variants
+    attributes:
+      label: Alternative spellings
+      description: Optional. Include only verified alternatives in standard written Falam.
+  - type: dropdown
+    id: source-type
+    attributes:
+      label: Source type
+      options:
+        - original
+        - authorized
+    validations:
+      required: true
+  - type: textarea
+    id: provenance
+    attributes:
+      label: Provenance
+      description: Explain how you obtained the material. For authorized material, give a public source reference and explain how the permission allows CC0 dedication. Keep private records out of the issue.
+    validations:
+      required: true
+  - type: checkboxes
+    id: cc0-rights
+    attributes:
+      label: Rights to submit under CC0 1.0
+      options:
+        - label: I created the linguistic content or have documented rights to dedicate it under CC0 1.0.
+          required: true
