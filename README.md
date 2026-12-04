@@ -1,9 +1,71 @@
-# OpenFalam Dictionary --- M0 planning package
+# OpenFalam Dictionary
 
-Version 0.2, 2026-12-04. Approved decisions incorporated; final document review pending. Copy docs/ into the future repository after approval. No application code or repository has been created.
+OpenFalam is a free, open-source Falam–English dictionary and linguistic
+dataset in development. Its mission is to preserve and promote standard
+written Falam through original contributions, linguistic review, and data
+that people can freely reuse.
 
-Read in order: PROJECT_CHARTER, REQUIREMENTS, ARCHITECTURE, DATA_SCHEMA, DATA_GUIDELINES, ROADMAP, adr/README (all under docs/).
+Visit the [OpenFalam website](https://samm24tt.github.io/openfalam/). The
+site currently shows the project landing page. Dictionary search, verified
+entries, and dataset downloads are still in development.
 
-M0 exit: approve documents; confirm linguistic scope, POS, normalization, homographs and example coverage; approve technical proposals. Hosting limits and exact tool versions are M1 checks. JSON Schema is approved as the authoritative contract; validator selection remains an M2 implementation decision. License texts and implementation are not included.
+## Technology
 
-Package manager: pnpm only. Tool availability confirmed by owner; exact versions not inspected. See docs/M0_REVIEW.md for remaining decisions.
+The site uses Next.js App Router, React, TypeScript, and Tailwind CSS.
+It exports static files for GitHub Pages. The toolchain uses pnpm, ESLint,
+Prettier, Vitest, Playwright, and GitHub Actions.
+
+## Local development
+
+Use Node.js and pnpm at the exact versions pinned in [package.json](package.json).
+From the repository root:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open [the local site](http://localhost:3000/). For a production static export,
+run `pnpm build`. The output is written to `out/` for hosting at
+`/openfalam/`. See [deployment instructions](DEPLOYMENT.md).
+
+## Testing
+
+```sh
+pnpm format:check
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm exec playwright install chromium --only-shell
+pnpm test:e2e
+```
+
+Use `pnpm test:watch` for unit tests during development. The browser tests build and
+serve the production export under `/openfalam/`. See [the test guide](tests/README.md)
+for setup and test layout.
+
+## Contributing
+
+Use GitHub issues for suggestions and focused pull requests for changes.
+Read the [contribution guide](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md),
+and [security reporting process](SECURITY.md). The [project charter](docs/PROJECT_CHARTER.md)
+and [roadmap](docs/ROADMAP.md) explain the project's goals and planned work.
+
+## Licensing
+
+- **Source code** is available under the [MIT License](LICENSE). This covers
+  application code, tests, scripts, and build and CI configuration.
+- **Original dictionary data** published by OpenFalam is dedicated under
+  [CC0 1.0 Universal](data/LICENSE). The dedication applies only to material
+  for which contributors have the necessary rights. CC0 requires no attribution.
+- **Project documentation** is available under
+  [Creative Commons Attribution 4.0 International](docs/LICENSE). This covers
+  project-authored documentation inside and outside `docs/`, including this
+  README and the contribution, security, conduct, testing, and deployment
+  guides. For reuse, credit **OpenFalam Contributors**, link to the source and
+  license, and indicate any changes. Preserve any additional attribution and
+  terms identified in individual files or notices.
+
+Third-party dependencies and material retain their own license terms and
+notices. Preserve those notices when redistributing the material. These
+licenses grant only the rights their applicable terms cover.
