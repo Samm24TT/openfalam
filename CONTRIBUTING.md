@@ -58,6 +58,10 @@ copyright and license notices.
 
 ## Linguistic contributions
 
+Use the [linguistic contribution guide](docs/LINGUISTIC_CONTRIBUTIONS.md) to
+submit proposals or corrections through GitHub issues and understand the owner
+verification process.
+
 Follow the [data guidelines](docs/DATA_GUIDELINES.md) and
 [data contract](docs/DATA_SCHEMA.md). Use standard written Falam and include
 the headword, English glosses and an original definition, part of speech, at
