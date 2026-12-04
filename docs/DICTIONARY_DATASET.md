@@ -20,8 +20,8 @@ The loader leaves the files and stored text as supplied. Unit tests load the
 canonical files in CI. The public app has no dependency on the loader.
 
 Update `entryCount` to match the number of records in `entries.json` when
-editing the dataset. Dataset-wide checks such as count agreement, ID
-uniqueness, and overlap between active and retired IDs belong to M2-06.
+editing the dataset. Run [`pnpm data:validate`](DICTIONARY_VALIDATION.md#validate-the-canonical-dataset)
+to check the canonical files and their dataset-wide constraints.
 
 ## Reserving and retiring identifiers
 
