@@ -18,7 +18,7 @@ entry IDs even when their normalized keys are identical.
 The builder calls the existing [search normalization utility](DICTIONARY_TEXT_AND_IDS.md#search-keys-and-stored-text).
 It applies Unicode NFC, edge trimming, and locale-independent lowercase
 conversion. Punctuation, diacritics, and internal whitespace are preserved.
-Falam query execution uses the same utility for the raw query.
+Both lookup functions use the same utility for raw queries.
 Use the original records for display.
 
 The index preserves input entry, sense, and field order and returns empty
@@ -49,5 +49,22 @@ variants. An entry can appear more than once if multiple keys match. All
 classifications are retained for later ranking and entry-level deduplication.
 Distinct homographs keep separate IDs.
 
-English–Falam execution, final ranking, deduplication, and the search UI
-remain separate work.
+## English–Falam lookup
+
+Call `searchEnglishToFalam(index, rawQuery)` from
+`src/features/dictionary/english-search.ts`. It searches only the normalized
+English gloss keys for each sense. Definitions, examples, Falam headwords,
+and alternative spellings are outside this lookup. A blank query, empty index,
+or query with no matching gloss returns an empty array.
+
+Both directions share the same exact, prefix, and substring classifier.
+English–Falam returns one result per matching gloss with
+`direction: "english-to-falam"`, `entryId`, `senseId`, and `match`.
+The result points to the original sense within the original entry. Results
+preserve entry, sense, and gloss order. Several glosses in one sense, several
+senses sharing a gloss, and distinct entries or homographs sharing a gloss
+all keep their individual matches.
+
+Falam–English matches entry-level spelling keys. English–Falam matches
+sense-level gloss keys. Final ranking, entry grouping, deduplication, and UI
+integration remain separate work.
