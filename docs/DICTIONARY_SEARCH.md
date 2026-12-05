@@ -65,6 +65,29 @@ preserve entry, sense, and gloss order. Several glosses in one sense, several
 senses sharing a gloss, and distinct entries or homographs sharing a gloss
 all keep their individual matches.
 
-Falam–English matches entry-level spelling keys. English–Falam matches
-sense-level gloss keys. Final ranking, entry grouping, deduplication, and UI
-integration remain separate work.
+## Ranked bilingual search
+
+Call `searchDictionary(index, query)` from
+`src/features/dictionary/dictionary-search.ts` with an index from
+`buildSearchIndex` and a `SearchQuery` containing `direction` and raw `text`.
+The function dispatches to the corresponding lookup and returns
+`RankedSearchResult[]`. Blank queries, empty indexes, and unmatched queries
+return an empty array.
+
+Each stable `entryId` appears once, with the strongest available classification:
+`exact`, then `prefix`, then `substring`. The group's strength determines its
+rank. The [approved architecture](ARCHITECTURE.md#search-contract) breaks ties
+by headword and then entry ID. The implementation uses the normalized headword
+key already in the index and compares both keys and IDs by string code units.
+Distinct homographs remain separate, including when they share a headword key.
+
+Falam–English groups entry-level spelling matches. Resolve the entry ID to
+display the original entry and all its senses. English–Falam groups gloss
+matches by entry and returns `matchingSenses`, with each `senseId` listed once
+at its strongest classification. Matching senses keep their original order,
+including weaker matches. The strongest sense classification determines the
+entry's classification.
+
+The raw lookup functions remain available for key-level results. The unified
+function preserves the input data and index. Browser dataset integration and
+the search UI remain separate work.
