@@ -43,3 +43,11 @@ retirement still require comparison with prior snapshots. The contribution
 templates are on the default branch, with interactive rendering still to be
 verified. ESLint 9 migration remains tracked in
 [technical debt](../TECHNICAL_DEBT.md).
+
+## M3 checkpoint
+
+The [M3 search acceptance review](M3_REVIEW.md) records bilingual search
+coverage, static export checks, and the M4 integration contract. Formal
+closure requires owner approval and the protected merge of M3-06. The
+100 ms p95 release target still requires browser measurements with the
+verified MVP dataset.
