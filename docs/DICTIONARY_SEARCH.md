@@ -91,3 +91,61 @@ entry's classification.
 The raw lookup functions remain available for key-level results. The unified
 function preserves the input data and index. Browser dataset integration and
 the search UI remain separate work.
+
+## Browser integration
+
+Use `loadBrowserDictionary()` from
+`src/features/dictionary/browser-dictionary.ts` in a client component. It
+fetches the [validated public snapshot](DICTIONARY_DATASET.md#public-browser-snapshot)
+from the configured base path. Keep the returned object in component state
+or share it with the search view for as long as that snapshot is in use.
+Display a load error and allow retry if the fetch fails. M4 should call the
+loader on demand when opening the dictionary view.
+
+Each load builds the search index and an entry-ID map once. Call
+`dictionary.search({ direction, text })` for repeated queries. The results
+have the existing ranked shape. Use `dictionary.getEntry(entryId)` to display
+the original record, including all senses for Falam–English. For English–Falam,
+use `dictionary.getSense(entryId, senseId)` to resolve each matching sense.
+Unknown IDs return `undefined`. The service also exposes the original
+`entries` and `metadata`. Treat this snapshot as read-only and load a new
+one when changing datasets.
+
+`createDictionarySearch(snapshot)` supports a snapshot already in memory.
+The browser module uses native fetch and the existing in-memory search.
+The file loader, retired registry, and validation dependencies stay in the
+build process.
+
+## Synthetic performance check
+
+Run `pnpm data:export` and then
+`pnpm exec node tests/performance/browser-search.mjs` with Playwright Chromium
+installed. A run on Windows 11 Pro with an Intel Core i7-1260P, Node 22.23.4,
+and headless Chromium 159.0.8154.6 used deterministic non-linguistic records
+with two senses, two glosses per sense, and one alternate spelling per entry.
+
+The benchmark times index construction alone after 10 warmups with 50
+builds. It times 200 runs per query and mode after 30 warmups, reusing a
+built index. Exact queries target a single entry. The prefix and substring
+queries exercise grouping and ranking for the entire synthetic dataset.
+Times are in milliseconds. Query columns show the higher p95 of the two
+directions, as raw lookup / ranked lookup.
+
+| Entries | Snapshot bytes | Index median / p95 | Exact p95 | Prefix p95 | Substring p95 |
+| ------: | -------------: | -----------------: | --------: | ---------: | ------------: |
+|     100 |         83,406 |          0.3 / 1.5 | 0.6 / 0.5 |  0.2 / 0.6 |     0.1 / 0.4 |
+|     200 |        166,606 |          0.4 / 0.7 | 0.2 / 0.2 |  0.1 / 0.4 |     0.1 / 0.5 |
+|   1,000 |        832,207 |          1.3 / 1.9 | 0.4 / 0.4 |  0.4 / 4.7 |     0.3 / 5.8 |
+
+Raw-versus-ranked timings show the approximate cost of grouping, tie-breaking,
+and constructing the ranked results. Timer resolution, warmup, and scheduling
+noise affect small measurements. The browser-targeted integration bundle
+was 3,044 bytes minified or 1,155 bytes gzipped, excluding the dataset and
+Next.js runtime. The current empty JSON snapshot was 180 bytes uncompressed.
+The homepage does not load the search module or snapshot.
+
+These numbers measure synthetic computation, with fetch, JSON parsing,
+rendering, and linguistic accuracy outside the measurement. The
+[approved requirements](REQUIREMENTS.md) set a search p95 target of 100 ms on
+the full MVP dataset. Repeat the measurement with the real verified dataset
+on a documented reference device before release. CI uses functional checks.

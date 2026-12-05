@@ -60,3 +60,19 @@ Changes to the part-of-speech enum also require explicit review.
 Identify each future dataset release by its `metadata.json` dataset version
 and the matching dated changelog section. A release snapshots the canonical
 entries, metadata, and the referenced schema contract.
+
+## Public browser snapshot
+
+`pnpm build` and `pnpm dev` run `pnpm data:export` before Next.js. The
+exporter reads the canonical files with the existing loader and checks both
+structure and dataset-wide integrity before writing. It serializes entries
+and metadata to the ignored `public/dictionary.json` file. Next.js copies it
+to `out/dictionary.json` for production hosting. The public URL is
+`/openfalam/dictionary.json` on GitHub Pages and `/dictionary.json` in local
+development. The artifact keeps the original values and CC0 metadata. The
+retired ID registry and build tooling stay outside the artifact.
+
+Regenerate with `pnpm data:export` after editing canonical data during
+development. A normal production build always regenerates it. See
+[browser integration](DICTIONARY_SEARCH.md#browser-integration) for loading
+and searching the snapshot. The current empty artifact is unreleased.
