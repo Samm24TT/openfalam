@@ -1,23 +1,11 @@
 import { normalizeSearchText } from "../../lib/dictionary/normalization";
-import type {
-  DictionarySearchIndex,
-  MatchClassification,
-  SearchResult,
-} from "./search-index";
+import { classifyMatch } from "./match-classification";
+import type { DictionarySearchIndex, SearchResult } from "./search-index";
 
 type FalamSearchResult = Extract<
   SearchResult,
   { direction: "falam-to-english" }
 >;
-
-function classifyMatch(
-  key: string,
-  query: string,
-): MatchClassification | undefined {
-  if (key === query) return "exact";
-  if (key.startsWith(query)) return "prefix";
-  if (key.includes(query)) return "substring";
-}
 
 export function searchFalamToEnglish(
   index: DictionarySearchIndex,
