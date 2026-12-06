@@ -6,13 +6,14 @@ when the repository is open. Invoke one by name when it fits the task. The
 owner authorization govern its use. The skills belong to this repository
 and use the [project documentation license](LICENSE).
 
-| Skill                                                                          | Use it for                                                                            |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| [`$openfalam-development`](../.agents/skills/openfalam-development/SKILL.md)   | Application and search implementation within the static export and browser contracts. |
-| [`$openfalam-quality`](../.agents/skills/openfalam-quality/SKILL.md)           | Local and CI verification, test evidence, and diagnosis of failures.                  |
-| [`$openfalam-git-workflow`](../.agents/skills/openfalam-git-workflow/SKILL.md) | Authorized PR, merge, protected branch, and deployment operations.                    |
+| Skill                                                                            | Use it for                                                                            |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [`$openfalam-development`](../.agents/skills/openfalam-development/SKILL.md)     | Application and search implementation within the static export and browser contracts. |
+| [`$openfalam-quality`](../.agents/skills/openfalam-quality/SKILL.md)             | Local and CI verification, test evidence, and diagnosis of failures.                  |
+| [`$openfalam-git-workflow`](../.agents/skills/openfalam-git-workflow/SKILL.md)   | Authorized PR, merge, protected branch, and deployment operations.                    |
+| [`$openfalam-design-system`](../.agents/skills/openfalam-design-system/SKILL.md) | Direction D component design, responsive layout, and visual review.                   |
 
-The installed Codex CLI `0.173.0-alpha.4.1` returned all three skills as
+During pre-M4 preparation, Codex CLI `0.173.0-alpha.4.1` returned the initial three skills as
 enabled with repository scope in its local `skills/list` response. The check
 exercised discovery and metadata parsing. It did not start a model session
 to test automatic selection. Each skill has one Markdown file and uses
@@ -35,5 +36,5 @@ subject to the project rules and the owner's authorization.
 None of these candidates requires a mandatory paid service. Project review can
 use the pinned upstream material directly as a reference. Before importing an
 external skill, confirm its complete redistribution terms and review any
-executable commands or permission implications with the owner. Design-system,
-linguistic-data, and release skills belong to later work.
+executable commands or permission implications with the owner. Linguistic-data
+and release skills belong to later work.

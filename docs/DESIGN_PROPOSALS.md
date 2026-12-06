@@ -1,9 +1,12 @@
 # OpenFalam frontend design proposals
 
-**Decision pending.** Recommend A, Editorial dictionary. These wireframes are
-for review and use bracketed labels in place of linguistic content.
+**Decision.** The project owner approved Direction D, a calm, modern open
+language platform, with `#F9F7F7`, `#DBE2EF`, `#3F72AF`, and `#112D4E`.
+The [design system](DESIGN_SYSTEM.md) documents the approved foundation.
+Directions A–C and their wireframes are retained as exploration history and
+use bracketed labels in place of linguistic content.
 
-## Current homepage
+## Homepage before M4-01
 
 Chromium inspection of the [live homepage](https://samm24tt.github.io/openfalam/)
 at 1440 × 900 and 320 × 640 confirmed that the wordmark, subtitle, mission and
@@ -14,7 +17,7 @@ made no external font or dictionary requests. The landing page has no search
 controls. A compact header and a search form near the top would make lookup the
 first action while keeping the mission and dataset status easy to find.
 
-## A. Editorial dictionary · recommended
+## A. Editorial dictionary
 
 **Concept and type.** A quiet reference page with a compact masthead, restrained
 rules between entries, and a single reading column. Use Georgia with a system
@@ -174,5 +177,4 @@ the implementation. The wireframes do not establish conformance.
 Use the existing Next.js and Tailwind setup with local system fonts and no
 decorative media. Measure download, parsing, construction of the initial index,
 search computation and rendering separately. The release gate remains
-100 ms p95 for search computation on the verified MVP dataset. Review the
-three directions before choosing one and establishing design-system guidance.
+100 ms p95 for search computation on the verified MVP dataset.

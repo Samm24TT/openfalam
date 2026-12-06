@@ -50,5 +50,10 @@ M3 is complete. The owner approved M3-06 and [PR #18](https://github.com/Samm24T
 was squash-merged through branch protection. The [M3 search acceptance review](M3_REVIEW.md)
 records main CI, live export verification, and the M4 integration contract.
 The 100 ms p95 release target still requires browser measurements with the
-verified MVP dataset. The [design proposals](DESIGN_PROPOSALS.md) await a
-direction decision before M4 implementation.
+verified MVP dataset.
+
+## M4 checkpoint
+
+The owner selected Direction D. M4-01 establishes the
+[design system and application shell](DESIGN_SYSTEM.md) and is ready for
+review. Interactive dictionary search and entry views remain later M4 work.
