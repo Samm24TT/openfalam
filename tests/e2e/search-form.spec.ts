@@ -29,7 +29,7 @@ test("defaults to Falam and keeps the query when the direction changes", async (
   await expect(input).toHaveValue(query);
 });
 
-test("blocks blank queries and reports truthful feedback on button submission", async ({
+test("blocks blank queries and distinguishes the canonical empty dataset on submission", async ({
   page,
 }) => {
   const snapshotRequests: string[] = [];
@@ -45,12 +45,10 @@ test("blocks blank queries and reports truthful feedback on button submission", 
   const submit = form.getByRole("button", { name: "Search", exact: true });
   const status = dictionary.getByRole("status");
 
-  await expect(form).toHaveAccessibleDescription(
-    /Search and verified entries are still in development/,
-  );
   await expect(submit).toBeDisabled();
   await input.press("Enter");
   await expect(status).toBeEmpty();
+  expect(snapshotRequests).toEqual([]);
   await input.fill("   ");
   await expect(submit).toBeDisabled();
   await input.press("Enter");
@@ -59,10 +57,14 @@ test("blocks blank queries and reports truthful feedback on button submission", 
   await input.fill("Neutral test query");
   await expect(submit).toBeEnabled();
   await submit.click();
-  await expect(status).toHaveText("Dictionary lookup is still being prepared.");
+  await expect(status).toContainText(
+    "The dictionary has no verified entries yet.",
+  );
+  await expect(dictionary.getByRole("list")).toHaveCount(0);
   await expect(input).toHaveValue("Neutral test query");
-  await expect(page).toHaveURL(/\/openfalam\/$/);
-  expect(snapshotRequests).toEqual([]);
+  expect(new URL(page.url()).pathname).toBe("/openfalam/");
+  expect(new URL(page.url()).searchParams.get("q")).toBe("Neutral test query");
+  expect(snapshotRequests).toHaveLength(1);
 });
 
 test("supports native keyboard direction changes, Enter and clearing the query", async ({
@@ -92,8 +94,8 @@ test("supports native keyboard direction changes, Enter and clearing the query",
 
   await input.fill("Another test query");
   await page.keyboard.press("Enter");
-  await expect(dictionary.getByRole("status")).toHaveText(
-    "Dictionary lookup is still being prepared.",
+  await expect(dictionary.getByRole("status")).toContainText(
+    "The dictionary has no verified entries yet.",
   );
   await expect(input).toBeFocused();
   await page.keyboard.press("Tab");
@@ -102,6 +104,9 @@ test("supports native keyboard direction changes, Enter and clearing the query",
   await expect(input).toBeFocused();
   await expect(input).toHaveValue("");
   await expect(english).toBeChecked();
+  await expect(dictionary.getByRole("status")).toContainText(
+    "Another test query",
+  );
   await expect(clear).toHaveCount(0);
   await expect(
     form.getByRole("button", { name: "Search", exact: true }),

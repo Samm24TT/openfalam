@@ -57,6 +57,8 @@ verified MVP dataset.
 The owner selected Direction D. M4-01 delivered the
 [design system and application shell](DESIGN_SYSTEM.md) in
 [PR #20](https://github.com/Samm24TT/openfalam/pull/20). Main verification and
-GitHub Pages deployment passed. M4-02 adds the
-[search form and direction controls](DICTIONARY_SEARCH.md#search-form-handoff)
-for review. Connecting lookup and presenting results belong to M4-03.
+GitHub Pages deployment passed. M4-02 delivered the search form and direction
+controls in [PR #21](https://github.com/Samm24TT/openfalam/pull/21), and main
+verification and deployment passed. M4-03 connects the
+[form and ranked results](DICTIONARY_SEARCH.md#search-form-and-results) for
+review. Detailed entries and verified examples belong to M4-04.

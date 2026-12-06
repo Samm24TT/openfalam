@@ -1,4 +1,4 @@
-import { SearchFormPreview } from "../features/dictionary/search-form";
+import { DictionarySearch } from "../features/dictionary/dictionary-search-view";
 
 export default function Home() {
   return (
@@ -12,21 +12,7 @@ export default function Home() {
         </p>
       </header>
 
-      <section
-        id="dictionary"
-        aria-labelledby="dictionary-heading"
-        className="mt-4 border-l-4 border-accent bg-surface p-4 sm:mt-8 sm:p-7 lg:px-9"
-      >
-        <div className="max-w-3xl">
-          <h2
-            id="dictionary-heading"
-            className="text-2xl font-semibold tracking-tight sm:text-3xl"
-          >
-            Dictionary search
-          </h2>
-          <SearchFormPreview />
-        </div>
-      </section>
+      <DictionarySearch />
 
       <div className="mt-8 grid gap-6 sm:mt-10 sm:grid-cols-2 sm:gap-8">
         <section

@@ -1,5 +1,3 @@
-"use client";
-
 import { useId, useRef, useState } from "react";
 import type { SearchDirection, SearchQuery } from "./search-index";
 
@@ -10,13 +8,15 @@ const directions = [
 
 type SearchFormProps = {
   onSearch: (query: SearchQuery) => void;
-  descriptionId?: string;
+  initialQuery?: SearchQuery;
 };
 
-export function SearchForm({ onSearch, descriptionId }: SearchFormProps) {
-  const [direction, setDirection] =
-    useState<SearchDirection>("falam-to-english");
-  const [text, setText] = useState("");
+export function SearchForm({ onSearch, initialQuery }: SearchFormProps) {
+  const [draftDirection, setDirection] = useState<SearchDirection>();
+  const [draftText, setText] = useState<string>();
+  const direction =
+    draftDirection ?? initialQuery?.direction ?? "falam-to-english";
+  const text = draftText ?? initialQuery?.text ?? "";
   const inputId = useId();
   const input = useRef<HTMLInputElement>(null);
   const queryPrompt =
@@ -28,7 +28,6 @@ export function SearchForm({ onSearch, descriptionId }: SearchFormProps) {
       className="mt-4 space-y-2"
       role="search"
       aria-label="Dictionary"
-      aria-describedby={descriptionId}
       onSubmit={(event) => {
         event.preventDefault();
         if (hasQuery) onSearch({ direction, text });
@@ -96,28 +95,5 @@ export function SearchForm({ onSearch, descriptionId }: SearchFormProps) {
         </button>
       </div>
     </form>
-  );
-}
-
-export function SearchFormPreview() {
-  const descriptionId = useId();
-  const [submitted, setSubmitted] = useState(false);
-
-  return (
-    <>
-      <p className="mt-2 text-sm leading-relaxed" id={descriptionId}>
-        Search and verified entries are still in development.
-      </p>
-      <noscript>
-        <p className="mt-2 text-sm">The search form requires JavaScript.</p>
-      </noscript>
-      <SearchForm
-        descriptionId={descriptionId}
-        onSearch={() => setSubmitted(true)}
-      />
-      <p className="mt-2 min-h-5 text-sm font-medium" role="status">
-        {submitted && "Dictionary lookup is still being prepared."}
-      </p>
-    </>
   );
 }
