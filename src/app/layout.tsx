@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               OpenFalam
             </Link>
             <nav aria-label="Primary">
-              <ul className="flex flex-wrap gap-x-5 sm:gap-x-8">
+              <ul className="flex flex-wrap gap-x-4 sm:gap-x-7">
                 {[
                   ["Dictionary", "/#dictionary"],
                   ["Dataset", "/#dataset"],
@@ -51,6 +51,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <a
+                    className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline-offset-4 hover:underline"
+                    href="https://github.com/Samm24TT/openfalam"
+                  >
+                    GitHub
+                  </a>
+                </li>
               </ul>
             </nav>
           </div>

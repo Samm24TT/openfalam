@@ -36,7 +36,9 @@ test("renders ranked entries and resolves senses in both directions with one sna
   const status = dictionary.getByRole("status");
   const headwords = dictionary.getByRole("heading", { level: 3 });
 
-  await expect(status).toBeEmpty();
+  await expect(status).toHaveText(
+    "The dictionary has no verified entries yet.",
+  );
   await form.getByRole("searchbox").fill(query);
   expect(requests).toBe(0);
   await form.getByRole("searchbox").press("Enter");
@@ -59,6 +61,24 @@ test("renders ranked entries and resolves senses in both directions with one sna
     "First homograph, unrelated sense.",
   );
   await expect(homographs.last()).toContainText("Second homograph.");
+  await page.setViewportSize({ width: 320, height: 640 });
+  const longEntry = dictionary
+    .locator("ol")
+    .first()
+    .locator(":scope > li")
+    .nth(2);
+  for (const text of [headwords.nth(2), longEntry.locator("p[lang=en]")]) {
+    expect(
+      await text.evaluate((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return range.getClientRects().length;
+      }),
+    ).toBeGreaterThan(1);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
   await expect(homographs.first()).toContainText(
     "Also written [TEST CAFE\u0301-KEY], [TEST VARIANT]",
   );
@@ -67,7 +87,7 @@ test("renders ranked entries and resolves senses in both directions with one sna
   ).toBeVisible();
   expect(new URL(page.url()).searchParams.get("q")).toBe(query);
 
-  await form.getByRole("radio", { name: "English–Falam" }).check();
+  await form.getByRole("radio", { name: "English → Falam" }).check();
   await form.getByRole("searchbox").fill("[TEST DRAFT]");
   await expect(status).toContainText("Falam–English for");
   await expect(headwords).toHaveText(expectedHeadwords);
@@ -86,7 +106,7 @@ test("renders ranked entries and resolves senses in both directions with one sna
   await submit(form, "[TEST NO MATCH]");
   await expect(status).toContainText("No matching entries.");
   await expect(headwords).toHaveCount(0);
-  await form.getByRole("radio", { name: "Falam–English" }).check();
+  await form.getByRole("radio", { name: "Falam → English" }).check();
   await submit(form, "[TEST VARIANT]");
   await expect(status).toContainText("1 entry found.");
   await expect(headwords).toHaveText([heading]);
@@ -117,7 +137,7 @@ test("shares a pending load and completes only the latest submitted query", asyn
     await requested;
     await expect(status).toContainText("Loading the dictionary…");
 
-    await form.getByRole("radio", { name: "English–Falam" }).check();
+    await form.getByRole("radio", { name: "English → Falam" }).check();
     await submit(form, "[TEST UNRELATED]");
     await form.getByRole("searchbox").fill("[TEST DRAFT]");
     await expect(status).toContainText("English–Falam for “[TEST UNRELATED]”");
@@ -192,7 +212,7 @@ test("opens a submitted query directly on the exported search route", async ({
   const dictionary = page.getByRole("region", { name: "Dictionary search" });
   await expect(dictionary.getByRole("status")).toContainText("1 entry found.");
   await expect(
-    dictionary.getByRole("radio", { name: "English–Falam" }),
+    dictionary.getByRole("radio", { name: "English → Falam" }),
   ).toBeChecked();
   await expect(dictionary.getByRole("searchbox")).toHaveValue(
     "[TEST UNRELATED]",

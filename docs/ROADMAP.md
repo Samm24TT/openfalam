@@ -59,6 +59,13 @@ The owner selected Direction D. M4-01 delivered the
 [PR #20](https://github.com/Samm24TT/openfalam/pull/20). Main verification and
 GitHub Pages deployment passed. M4-02 delivered the search form and direction
 controls in [PR #21](https://github.com/Samm24TT/openfalam/pull/21), and main
-verification and deployment passed. M4-03 connects the
-[form and ranked results](DICTIONARY_SEARCH.md#search-form-and-results) for
-review. Detailed entries and verified examples belong to M4-04.
+verification and deployment passed. M4-03 connected the
+[form and ranked results](DICTIONARY_SEARCH.md#search-form-and-results) in
+[PR #22](https://github.com/Samm24TT/openfalam/pull/22). Main verification and
+Pages deployment passed.
+
+The owner approved M4-03A after reviewing the M4-03 interface. The
+[Template D refinement](DESIGN_SYSTEM.md) is ready for desktop and mobile
+visual review. Owner visual approval is required before merging. M4-04 covers
+detailed entries and verified examples. M4-05 covers the broader state and
+accessibility review.
