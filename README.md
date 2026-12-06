@@ -8,7 +8,10 @@ that people can freely reuse.
 Visit the [OpenFalam website](https://samm24tt.github.io/openfalam/). The
 site supports search in both directions and shows original meanings and
 bilingual examples in results when available. The canonical dataset has no
-verified entries yet. Dataset downloads are still in development.
+verified entries yet. The [dataset page](https://samm24tt.github.io/openfalam/dataset/)
+shows its current metadata and explains when the first official download will
+be available. The site also has [project information](https://samm24tt.github.io/openfalam/about/)
+and [contribution instructions](https://samm24tt.github.io/openfalam/contribute/).
 
 ## Technology
 

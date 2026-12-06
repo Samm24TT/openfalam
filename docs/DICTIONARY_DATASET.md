@@ -61,6 +61,31 @@ Identify each future dataset release by its `metadata.json` dataset version
 and the matching dated changelog section. A release snapshots the canonical
 entries, metadata, and the referenced schema contract.
 
+## Dataset information and downloads
+
+The static `/dataset/` page reads canonical `metadata.json` at build time.
+The existing export verifies metadata entry count against canonical entries.
+The page shows the current search snapshot's dataset version, schema version,
+count, languages, license and JSON format without fetching the full snapshot.
+Its links point
+to the dataset guide, schemas, changelog, and applicable CC0 terms.
+
+`DatasetDownload` renders an explanation while an approved artifact is
+unavailable. The current public `dictionary.json` serves site search.
+Dataset contents, a version label and a Pages deployment do not independently
+establish release approval. The current schema and changelog provide no
+machine-readable release approval signal.
+
+During M7, after the owner approves the canonical release and its dated
+changelog, generate the exact UTF-8 JSON artifact from the approved canonical
+data at build time, with its metadata and links to its schema and license.
+Wire its site-relative artifact path and approved version into
+`DatasetDownload`. The native link uses the production base path and suggests
+`openfalam-dataset-<version>.json`. Keep released versions tied to their
+approved bytes. The M4-06 browser test serves a fixture on a dedicated local
+origin to exercise the link and compare the downloaded bytes. Any new
+mechanism that automates release approval requires owner review.
+
 ## Public browser snapshot
 
 `pnpm build` and `pnpm dev` run `pnpm data:export` before Next.js. The

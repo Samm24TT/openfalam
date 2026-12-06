@@ -76,6 +76,14 @@ results. [PR #24](https://github.com/Samm24TT/openfalam/pull/24) was
 squash-merged through branch protection. Main CI, Pages deployment, and live
 homepage, search, and canonical snapshot checks passed.
 
-M4-05 refines [loading, results, empty states, error messages, and retry](DICTIONARY_SEARCH.md#search-form-and-results)
-and is pending engineering and owner visual review. M4-06 follows with
-integration review across the static routes.
+The owner gave engineering and visual approval for M4-05, which refined
+[loading, results, empty states, error messages, and retry](DICTIONARY_SEARCH.md#search-form-and-results).
+[PR #25](https://github.com/Samm24TT/openfalam/pull/25) was squash-merged
+through branch protection. Main CI, Pages deployment, and live homepage,
+search, and canonical snapshot checks passed.
+
+M4-06 adds dataset, About, and Contribute pages and prepares the
+[approved-artifact download link](DICTIONARY_DATASET.md#dataset-information-and-downloads).
+It is pending engineering and owner visual review. M4-07 should carry the
+new static routes and compatible homepage anchors into the navigation and
+accessibility review. Official dataset publication remains M7 work.
