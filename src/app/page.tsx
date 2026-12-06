@@ -2,7 +2,7 @@ import { SearchFormPreview } from "../features/dictionary/search-form";
 
 export default function Home() {
   return (
-    <div className="site-container pt-6 pb-9 sm:pt-12 sm:pb-14 lg:pt-14 lg:pb-16">
+    <div className="site-container pt-5 pb-9 sm:pt-12 sm:pb-14 lg:pt-14 lg:pb-16">
       <header>
         <h1 className="text-3xl leading-tight font-bold tracking-tight sm:text-5xl lg:text-6xl">
           Falam&ndash;English Dictionary
@@ -15,7 +15,7 @@ export default function Home() {
       <section
         id="dictionary"
         aria-labelledby="dictionary-heading"
-        className="mt-5 border-l-4 border-accent bg-surface p-4 sm:mt-8 sm:p-7 lg:px-9"
+        className="mt-4 border-l-4 border-accent bg-surface p-4 sm:mt-8 sm:p-7 lg:px-9"
       >
         <div className="max-w-3xl">
           <h2

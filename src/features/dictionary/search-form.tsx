@@ -36,7 +36,7 @@ export function SearchForm({ onSearch, descriptionId }: SearchFormProps) {
     >
       <fieldset className="min-w-0">
         <legend className="text-sm font-semibold">Search direction</legend>
-        <div className="flex flex-wrap gap-x-4 sm:gap-x-6">
+        <div className="flex flex-wrap gap-x-3 sm:gap-x-6">
           {directions.map(({ value, label }) => (
             <label
               key={value}
@@ -106,8 +106,7 @@ export function SearchFormPreview() {
   return (
     <>
       <p className="mt-2 text-sm leading-relaxed" id={descriptionId}>
-        Search and verified entries are still in development. You can try the
-        form below.
+        Search and verified entries are still in development.
       </p>
       <noscript>
         <p className="mt-2 text-sm">The search form requires JavaScript.</p>
