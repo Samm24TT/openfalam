@@ -46,8 +46,9 @@ verified. ESLint 9 migration remains tracked in
 
 ## M3 checkpoint
 
-The [M3 search acceptance review](M3_REVIEW.md) records bilingual search
-coverage, static export checks, and the M4 integration contract. Formal
-closure requires owner approval and the protected merge of M3-06. The
-100 ms p95 release target still requires browser measurements with the
-verified MVP dataset.
+M3 is complete. The owner approved M3-06 and [PR #18](https://github.com/Samm24TT/openfalam/pull/18)
+was squash-merged through branch protection. The [M3 search acceptance review](M3_REVIEW.md)
+records main CI, live export verification, and the M4 integration contract.
+The 100 ms p95 release target still requires browser measurements with the
+verified MVP dataset. The [design proposals](DESIGN_PROPOSALS.md) await a
+direction decision before M4 implementation.

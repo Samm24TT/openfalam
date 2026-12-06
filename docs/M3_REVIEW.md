@@ -1,7 +1,13 @@
 # M3 search acceptance review
 
-M3-06 is ready for owner review. Formal closure requires approval and a protected
-merge. The canonical dataset remains empty pending verified linguistic contributions.
+M3 is complete. The owner approved [PR #18](https://github.com/Samm24TT/openfalam/pull/18),
+which passed the required Verify check and was squash-merged as `e027c22`.
+The [main workflow](https://github.com/Samm24TT/openfalam/actions/runs/47623757993)
+passed verification and deployed to GitHub Pages. Chromium loaded the live
+homepage and stylesheet at desktop and mobile sizes. The
+[live snapshot](https://samm24tt.github.io/openfalam/dictionary.json) returned
+HTTP 200 and matched the canonical JSON byte for byte. The canonical dataset
+remains empty pending verified linguistic contributions.
 
 ## Acceptance matrix
 
