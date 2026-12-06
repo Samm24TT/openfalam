@@ -1,1 +1,31 @@
 @import "tailwindcss";
+
+@theme {
+  --color-canvas: #f9f7f7;
+  --color-surface: #dbe2ef;
+  --color-accent: #3f72af;
+  --color-ink: #112d4e;
+  --font-sans:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --spacing: 0.25rem;
+  --radius-control: 0.25rem;
+  --container-shell: 72rem;
+}
+
+@utility site-container {
+  width: 100%;
+  max-width: var(--container-shell);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  section[id] {
+    scroll-margin-block-start: 1.25rem;
+  }
+}

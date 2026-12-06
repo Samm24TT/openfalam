@@ -13,14 +13,51 @@ test("loads the production homepage and its stylesheet", async ({ page }) => {
   expect(css.ok()).toBe(true);
 
   await expect(
-    page.getByRole("heading", { level: 1, name: "OpenFalam" }),
+    page.getByRole("heading", { level: 1, name: "Falam–English Dictionary" }),
   ).toBeVisible();
   await expect(
-    page.getByText("Falam–English Dictionary", { exact: true }),
+    page.getByRole("link", { name: "OpenFalam", exact: true }),
+  ).toHaveAttribute("href", "/openfalam/");
+  await expect(
+    page.getByText("Search and verified entries are still in development."),
   ).toBeVisible();
   await expect(
-    page.getByText("The dictionary is under development.", { exact: true }),
+    page.getByRole("region", { name: "Open dataset" }),
   ).toBeVisible();
+  await expect(page.getByRole("region", { name: "Contribute" })).toBeVisible();
+  await expect(page.getByRole("contentinfo")).toBeVisible();
+});
+
+test.describe("static shell navigation", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("supports visible keyboard focus and base-path links without JavaScript", async ({
+    page,
+  }) => {
+    await page.goto("./");
+
+    const skipLink = page.getByRole("link", { name: "Skip to main content" });
+    await page.keyboard.press("Tab");
+    await expect(skipLink).toBeFocused();
+    await expect(skipLink).toHaveCSS("outline-style", "solid");
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("main")).toBeFocused();
+
+    const navigation = page.getByRole("navigation", { name: "Primary" });
+    for (const [label, fragment] of [
+      ["Dictionary", "dictionary"],
+      ["Dataset", "dataset"],
+      ["Contribute", "contribute"],
+    ]) {
+      const link = navigation.getByRole("link", { name: label });
+      await expect(link).toHaveAttribute("href", `/openfalam/#${fragment}`);
+      expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+      await link.focus();
+      await page.keyboard.press("Enter");
+      await expect(page).toHaveURL(new RegExp(`/openfalam/#${fragment}$`));
+      await expect(page.locator(`#${fragment}`)).toBeInViewport();
+    }
+  });
 });
 
 test.describe("mobile homepage", () => {
