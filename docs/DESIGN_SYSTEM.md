@@ -64,18 +64,27 @@ from 48 rem and stack it on phones. Use concise copy and retain the dataset
 and contribution guide links, including the role of linguistic review.
 
 Place results in a single column below the form, with a submitted-query
-summary, a heading per headword, numbered senses, and thin dividers between
-entries. Use language tags for original Falam and English definition text.
-Long headwords, variants, and definitions must wrap at narrow widths. The
-result list follows the engine order and keeps separate homographs. A polite
-status region uses canonical metadata for its initial empty notice. After
-submission it reports the actual load and result state. Provide Retry
+summary and thin dividers between entry articles. Use a prominent headword
+heading and a compact “Also written” line only when spellings are available.
+Meanings use native ordered lists with the original numbers and a subtle,
+sentence-case part-of-speech label within each sense.
+
+Example pairs sit beneath their own definition on a pale surface with a
+restrained blue rule. Visible Falam and English labels distinguish the two
+lines. Mark original Falam text with `lang="cfm"` and English definitions
+and translations with `lang="en"`. Preserve stored whitespace and let long
+headwords, variants, definitions, and examples wrap. Entries follow engine
+order, including separate homographs.
+
+A polite status region uses canonical metadata for its initial empty notice.
+After submission it reports the actual load and result state. Provide Retry
 beside a load error. The
 [search integration guide](DICTIONARY_SEARCH.md#search-form-and-results)
 describes the form and result responsibilities.
 
-The dataset and contribution sections link to existing documentation. A public
-download and detailed entry views belong to later milestones.
+The dataset and contribution sections link to existing documentation. Public
+downloads and optional individual entry routes are separate from inline
+entry presentation.
 
 ## Accessibility and responsive review
 
@@ -85,11 +94,11 @@ download and detailed entry views belong to later milestones.
 - Give direction segments, navigation links and search actions at least
   44 px height. Keep the visible focus outline, skip link and native arrow-key
   behavior. Preserve access to navigation without JavaScript.
-- Compare before and after at 320 × 640, 375 × 812, 393 × 852, 768 × 1024,
+- Compare views at 320 × 640, 375 × 812, 393 × 852, 768 × 1024,
   1024 × 768 and 1440 × 900. Include the empty dataset and intercepted
   populated test states. Check 200% browser zoom, keyboard interaction,
   wrapping, contrast and clipping. Keep review images in ignored Playwright
-  output. Owner visual approval is required before merging this refinement.
+  output. Entry and layout changes require owner visual approval before merge.
 - Use text and semantics to signal status. Future search views should preserve
   the raw query and selected direction when load errors offer Retry and keep
   loading, valid empty data and no-match feedback distinct.

@@ -64,8 +64,12 @@ verification and deployment passed. M4-03 connected the
 [PR #22](https://github.com/Samm24TT/openfalam/pull/22). Main verification and
 Pages deployment passed.
 
-The owner approved M4-03A after reviewing the M4-03 interface. The
-[Template D refinement](DESIGN_SYSTEM.md) is ready for desktop and mobile
-visual review. Owner visual approval is required before merging. M4-04 covers
-detailed entries and verified examples. M4-05 covers the broader state and
-accessibility review.
+The owner gave engineering and visual approval for the
+[Template D refinement](DESIGN_SYSTEM.md). M4-03A was squash-merged through
+branch protection in [PR #23](https://github.com/Samm24TT/openfalam/pull/23).
+Main verification, Pages deployment, and live desktop and mobile checks passed.
+
+M4-04 presents original headwords, spellings, numbered meanings, and
+[bilingual examples](DICTIONARY_SEARCH.md#search-form-and-results) in search
+results and is pending engineering and owner visual review. M4-05 covers
+the broader state and accessibility review.

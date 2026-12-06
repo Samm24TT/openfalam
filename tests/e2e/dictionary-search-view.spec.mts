@@ -67,7 +67,12 @@ test("renders ranked entries and resolves senses in both directions with one sna
     .first()
     .locator(":scope > li")
     .nth(2);
-  for (const text of [headwords.nth(2), longEntry.locator("p[lang=en]")]) {
+  for (const text of [
+    headwords.nth(2),
+    longEntry.locator("p[lang=en]"),
+    longEntry.locator("dd[lang=cfm]"),
+    longEntry.locator("dd[lang=en]"),
+  ]) {
     expect(
       await text.evaluate((element) => {
         const range = document.createRange();
@@ -97,7 +102,7 @@ test("renders ranked entries and resolves senses in both directions with one sna
   await expect(headwords).toHaveText(expectedHeadwords);
   await expect(homographs.first().locator("ol > li > p[lang=en]")).toHaveText([
     entries[3].senses[0].definition,
-    entries[3].senses[1].definition,
+    entries[3].senses[2].definition,
   ]);
   await expect(
     dictionary.getByText(/First homograph, unrelated sense/),
@@ -114,6 +119,89 @@ test("renders ranked entries and resolves senses in both directions with one sna
     dictionary.getByText(/First homograph, unrelated sense/),
   ).toBeVisible();
   expect(requests).toBe(1);
+});
+
+test("keeps bilingual examples with their original numbered meanings", async ({
+  page,
+}) => {
+  await page.route(snapshotPath, (route) => route.fulfill({ json: snapshot }));
+  await page.goto("./");
+  const dictionary = page.getByRole("region", { name: "Dictionary search" });
+  const form = dictionary.getByRole("search", { name: "Dictionary" });
+  const input = form.getByRole("searchbox");
+  const homographs = dictionary.getByRole("article", {
+    name: heading,
+    exact: true,
+  });
+  const firstEntry = homographs.first();
+  const secondEntry = homographs.last();
+  const meanings = firstEntry
+    .getByRole("list", { name: "Meanings" })
+    .locator(":scope > li");
+  const sourceSenses = entries[3].senses;
+
+  async function checkMeanings(indices: number[]) {
+    await expect(meanings).toHaveCount(indices.length);
+    for (const [index, senseIndex] of indices.entries()) {
+      const rendered = meanings.nth(index);
+      const source = sourceSenses[senseIndex];
+      await expect(rendered).toHaveAttribute("value", String(senseIndex + 1));
+      await expect(
+        rendered.getByText(source.partOfSpeech, { exact: true }),
+      ).toBeVisible();
+      await expect(rendered.locator("p[lang=en]")).toHaveText(
+        source.definition,
+      );
+
+      const examples = source.examples ?? [];
+      const renderedExamples = rendered.getByRole("list", {
+        name: "Bilingual examples",
+      });
+      await expect(renderedExamples).toHaveCount(examples.length > 0 ? 1 : 0);
+      if (examples.length === 0) continue;
+
+      const pairs = renderedExamples.getByRole("listitem");
+      await expect(pairs).toHaveCount(examples.length);
+      for (const [exampleIndex, pair] of examples.entries()) {
+        const example = pairs.nth(exampleIndex);
+        await expect(example.locator("dt")).toHaveText(["Falam", "English"]);
+        expect(await example.locator("dd[lang=cfm]").textContent()).toBe(
+          pair.falam,
+        );
+        expect(await example.locator("dd[lang=en]").textContent()).toBe(
+          pair.english,
+        );
+      }
+    }
+  }
+
+  await input.fill(query);
+  await input.press("Enter");
+  await expect(homographs).toHaveCount(2);
+  await expect(input).toBeFocused();
+  const headword = firstEntry.getByRole("heading", { level: 3 });
+  expect(await headword.textContent()).toBe(entries[3].headword);
+  await expect(headword).toHaveAttribute("lang", "cfm");
+  expect(await firstEntry.locator("header span[lang=cfm]").textContent()).toBe(
+    entries[3].variants?.join(", "),
+  );
+  await expect(secondEntry.getByText("Also written")).toHaveCount(0);
+  await expect(
+    secondEntry.getByRole("list", { name: "Meanings" }).locator(":scope > li"),
+  ).toHaveCount(1);
+  await expect(
+    secondEntry
+      .getByRole("list", { name: "Bilingual examples" })
+      .getByRole("listitem"),
+  ).toHaveCount(1);
+  await checkMeanings([0, 1, 2, 3]);
+
+  await form.getByRole("radio", { name: "English → Falam" }).check();
+  await submit(form, query);
+  await checkMeanings([0, 2]);
+  await expect(
+    firstEntry.getByText(sourceSenses[1].definition, { exact: true }),
+  ).toHaveCount(0);
 });
 
 test("shares a pending load and completes only the latest submitted query", async ({

@@ -6,8 +6,9 @@ written Falam through original contributions, linguistic review, and data
 that people can freely reuse.
 
 Visit the [OpenFalam website](https://samm24tt.github.io/openfalam/). The
-site supports search in both directions. The canonical dataset has no verified
-entries yet. Detailed entry views and dataset downloads are still in development.
+site supports search in both directions and shows original meanings and
+bilingual examples in results when available. The canonical dataset has no
+verified entries yet. Dataset downloads are still in development.
 
 ## Technology
 

@@ -8,7 +8,13 @@
         "id": "test-s-substring",
         "partOfSpeech": "numeral",
         "definition": "[NON-LINGUISTIC SEARCH UI FIXTURE] Substring definition.",
-        "glosses": ["[TEST START] [TEST CAFÉ-KEY]"]
+        "glosses": ["[TEST START] [TEST CAFÉ-KEY]"],
+        "examples": [
+          {
+            "falam": "[NON-LINGUISTIC FALAM FIELD] Substring Café?!  [A]",
+            "english": "[NON-LINGUISTIC ENGLISH FIELD] Substring CAFÉ!  [B]"
+          }
+        ]
       }
     ],
     "provenance": {
@@ -27,7 +33,13 @@
         "id": "test-s-prefix",
         "partOfSpeech": "verb",
         "definition": "[NON-LINGUISTIC SEARCH UI FIXTURE] Prefix definition.",
-        "glosses": ["[TEST CAFÉ-KEY] [TEST PREFIX]"]
+        "glosses": ["[TEST CAFÉ-KEY] [TEST PREFIX]"],
+        "examples": [
+          {
+            "falam": "[NON-LINGUISTIC FALAM FIELD] Prefix Café?!  [A]",
+            "english": "[NON-LINGUISTIC ENGLISH FIELD] Prefix CAFÉ!  [B]"
+          }
+        ]
       }
     ],
     "provenance": {
@@ -46,7 +58,13 @@
         "id": "test-s-homograph-z",
         "partOfSpeech": "noun",
         "definition": "[NON-LINGUISTIC SEARCH UI FIXTURE] Second homograph.",
-        "glosses": ["[TEST CAFÉ-KEY]"]
+        "glosses": ["[TEST CAFÉ-KEY]"],
+        "examples": [
+          {
+            "falam": "[NON-LINGUISTIC FALAM FIELD] Second entry Café?!  [A]",
+            "english": "[NON-LINGUISTIC ENGLISH FIELD] Second entry CAFÉ!  [B]"
+          }
+        ]
       }
     ],
     "provenance": {
@@ -69,19 +87,47 @@
         "glosses": [
           "[TEST CAFÉ-KEY] [TEST END]",
           "[TEST START] [TEST CAFÉ-KEY]"
+        ],
+        "examples": [
+          {
+            "falam": "[NON-LINGUISTIC FALAM FIELD] Meaning 1 Café?!  [A]",
+            "english": "[NON-LINGUISTIC ENGLISH FIELD] Meaning 1 CAFÉ!  [B]"
+          }
+        ]
+      },
+      {
+        "id": "test-s-homograph-a-other",
+        "partOfSpeech": "adjective",
+        "definition": "[NON-LINGUISTIC SEARCH UI FIXTURE] First homograph, unrelated sense.",
+        "glosses": ["[TEST UNRELATED]"],
+        "examples": [
+          {
+            "falam": "[NON-LINGUISTIC FALAM FIELD] Meaning 2 Café?!  [A]",
+            "english": "[NON-LINGUISTIC ENGLISH FIELD] Meaning 2 CAFÉ!  [B]"
+          }
         ]
       },
       {
         "id": "test-s-homograph-a-best",
         "partOfSpeech": "verb",
         "definition": "[NON-LINGUISTIC SEARCH UI FIXTURE] First homograph, exact sense.",
-        "glosses": ["[TEST CAFÉ-KEY]", "[TEST CAFÉ-KEY] [TEST EXTRA]"]
+        "glosses": ["[TEST CAFÉ-KEY]", "[TEST CAFÉ-KEY] [TEST EXTRA]"],
+        "examples": [
+          {
+            "falam": "[NON-LINGUISTIC FALAM FIELD] Meaning 3, pair 1 Café?!  [A]",
+            "english": "[NON-LINGUISTIC ENGLISH FIELD] Meaning 3, pair 1 CAFÉ!  [B]"
+          },
+          {
+            "falam": "[NON-LINGUISTIC FALAM FIELD] Meaning 3, pair 2 Café?!  [A]",
+            "english": "[NON-LINGUISTIC ENGLISH FIELD] Meaning 3, pair 2 CAFÉ!  [B]"
+          }
+        ]
       },
       {
-        "id": "test-s-homograph-a-other",
-        "partOfSpeech": "adjective",
-        "definition": "[NON-LINGUISTIC SEARCH UI FIXTURE] First homograph, unrelated sense.",
-        "glosses": ["[TEST UNRELATED]"]
+        "id": "test-s-homograph-a-no-examples",
+        "partOfSpeech": "particle",
+        "definition": "[NON-LINGUISTIC SEARCH UI FIXTURE] First homograph, sense without examples.",
+        "glosses": ["[TEST NO EXAMPLE]"]
       }
     ],
     "provenance": {
@@ -101,7 +147,13 @@
         "id": "test-s-distinct",
         "partOfSpeech": "adverb",
         "definition": "[NON-LINGUISTIC SEARCH UI FIXTURE] WRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAP",
-        "glosses": ["[TEST CAFÉ-KEY]"]
+        "glosses": ["[TEST CAFÉ-KEY]"],
+        "examples": [
+          {
+            "falam": "[NON-LINGUISTIC FALAM FIELD] WRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAP",
+            "english": "[NON-LINGUISTIC ENGLISH FIELD] WRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAP"
+          }
+        ]
       }
     ],
     "provenance": {

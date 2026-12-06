@@ -151,15 +151,26 @@ result counts, empty data, no matches, and load errors. Retry moves focus to
 the persistent results heading before the button disappears.
 
 [SearchResults](../src/features/dictionary/search-results.tsx) renders the
-ranked list in engine order. It resolves original headwords and variants from
-stable entry IDs. Falam–English displays all senses. English–Falam resolves
-only the matching sense IDs in their returned order, including weaker matches.
-Definitions and parts of speech belong to their individual senses.
+ranked list in engine order and resolves the original entries and senses
+through the browser dictionary service. The reusable
+[entry component](../src/features/dictionary/dictionary-entry.tsx) renders
+each headword, optional original spellings, and its selected meanings. It
+keeps separate homographs and uses stable entry and sense IDs as React keys.
 
-M4-04 can add entry detail and verified examples using the same stable ID
-references. Follow the [approved routes](ARCHITECTURE.md#routes) for direct
-entry links. Keep the results list concise and keep example rendering on the
-entry view.
+Falam–English presents all meanings in source order. English–Falam presents
+the matching senses and their examples in their returned order, including
+weaker matches. Meaning numbers reflect the original entry positions, so a
+subset can have gaps. Each meaning retains its own part of speech, original
+English definition, and example pairs. The pairs keep their stored order and
+show Falam first with its English translation underneath. A meaning that
+has no examples has no example block.
+
+Full entries are available through Falam–English results. Individual entry
+links remain optional under the [approved architecture](ARCHITECTURE.md#routes).
+For M4-05, keep the result and entry components as the content layer while
+reviewing loading, empty, no-match, and failure states, keyboard focus, and
+status announcements in the search view. Preserve the current snapshot
+lifecycle and the distinction between no matches and load failures.
 
 ## Synthetic performance check
 
@@ -187,14 +198,15 @@ and constructing the ranked results. Timer resolution, warmup, and scheduling
 noise affect small measurements. The M3-05 browser integration bundle
 was 3,044 bytes minified or 1,155 bytes gzipped, excluding the dataset and
 Next.js runtime. The current empty JSON snapshot was 180 bytes uncompressed.
-The homepage does not load the search module or snapshot.
+The M3-05 landing page did not load the search module or snapshot. The current
+search view only fetches the snapshot when it has a submitted query.
 
 The M3-06 repeat measured an index construction p95 of 3.8 ms and a worst
 ranked-query p95 of 4.8 ms for 1,000 synthetic entries. The browser bundle
 with snapshot shape checks was 4,098 bytes minified and 1,462 bytes gzipped.
 
 These numbers measure synthetic index construction and query computation
-separately. Network download, JSON parsing, and future UI rendering are
+separately. Network download, JSON parsing, and UI rendering are
 outside these measurements. The
 [approved requirements](REQUIREMENTS.md) set a search p95 target of 100 ms on
 the full MVP dataset. Repeat the measurement with the real verified dataset

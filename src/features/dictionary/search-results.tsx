@@ -1,4 +1,5 @@
 import type { loadBrowserDictionary } from "./browser-dictionary";
+import { DictionaryEntry } from "./dictionary-entry";
 import type { RankedSearchResult } from "./dictionary-search";
 
 type SearchResultsProps = {
@@ -21,37 +22,20 @@ export function SearchResults({ dictionary, results }: SearchResultsProps) {
 
         const senses =
           result.direction === "falam-to-english"
-            ? entry.senses
-            : result.matchingSenses
-                .map(({ senseId }) => dictionary.getSense(entry.id, senseId))
-                .filter((sense) => sense !== undefined);
+            ? entry.senses.map((sense, index) => ({ sense, number: index + 1 }))
+            : result.matchingSenses.flatMap(({ senseId }) => {
+                const sense = dictionary.getSense(entry.id, senseId);
+                const index = entry.senses.findIndex(
+                  (item) => item.id === senseId,
+                );
+                return sense && index >= 0
+                  ? [{ sense, number: index + 1 }]
+                  : [];
+              });
 
         return (
-          <li key={entry.id} className="py-5 wrap-anywhere">
-            <h3
-              className="text-xl font-semibold tracking-tight whitespace-pre-wrap sm:text-2xl"
-              lang="cfm"
-            >
-              {entry.headword}
-            </h3>
-            {entry.variants && entry.variants.length > 0 && (
-              <p className="mt-1 text-sm leading-relaxed">
-                Also written{" "}
-                <span className="whitespace-pre-wrap" lang="cfm">
-                  {entry.variants.join(", ")}
-                </span>
-              </p>
-            )}
-            <ol className="mt-3 list-decimal space-y-2 pl-6">
-              {senses.map((sense) => (
-                <li key={sense.id} className="pl-1 leading-relaxed">
-                  <p className="text-sm font-semibold">{sense.partOfSpeech}</p>
-                  <p className="whitespace-pre-wrap" lang="en">
-                    {sense.definition}
-                  </p>
-                </li>
-              ))}
-            </ol>
+          <li key={entry.id} className="py-5 sm:py-6">
+            <DictionaryEntry entry={entry} senses={senses} />
           </li>
         );
       })}
