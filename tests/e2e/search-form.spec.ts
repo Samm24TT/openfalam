@@ -53,23 +53,22 @@ test("blocks blank queries and distinguishes the canonical empty dataset on subm
 
   await expect(submit).toBeDisabled();
   await input.press("Enter");
-  await expect(status).toHaveText(
-    "The dictionary has no verified entries yet.",
-  );
+  await expect(status).toBeEmpty();
+  await expect(
+    dictionary.getByRole("heading", { name: "Search results" }),
+  ).toHaveCount(0);
   expect(snapshotRequests).toEqual([]);
   await input.fill("   ");
   await expect(submit).toBeDisabled();
   await input.press("Enter");
-  await expect(status).toHaveText(
-    "The dictionary has no verified entries yet.",
-  );
+  await expect(status).toBeEmpty();
 
   await input.fill("Neutral test query");
   await expect(submit).toBeEnabled();
   await submit.click();
-  await expect(status).toContainText(
-    "The dictionary has no verified entries yet.",
-  );
+  await expect(status).toContainText("No verified entries yet");
+  await expect(status).toContainText("published after linguistic review");
+  await expect(status).not.toContainText("No matching entries");
   await expect(dictionary.getByRole("list")).toHaveCount(0);
   await expect(input).toHaveValue("Neutral test query");
   expect(new URL(page.url()).pathname).toBe("/openfalam/");
@@ -108,7 +107,7 @@ test("supports native keyboard direction changes, Enter and clearing the query",
   await input.fill("Another test query");
   await page.keyboard.press("Enter");
   await expect(dictionary.getByRole("status")).toContainText(
-    "The dictionary has no verified entries yet.",
+    "No verified entries yet",
   );
   await expect(input).toBeFocused();
   await page.keyboard.press("Tab");
@@ -117,9 +116,9 @@ test("supports native keyboard direction changes, Enter and clearing the query",
   await expect(input).toBeFocused();
   await expect(input).toHaveValue("");
   await expect(english).toBeChecked();
-  await expect(dictionary.getByRole("status")).toContainText(
-    "Another test query",
-  );
+  await expect(
+    dictionary.getByText("English–Falam for “Another test query”"),
+  ).toBeVisible();
   await expect(clear).toHaveCount(0);
   await expect(
     form.getByRole("button", { name: "Search", exact: true }),

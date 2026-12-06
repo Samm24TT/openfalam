@@ -76,9 +76,13 @@ and translations with `lang="en"`. Preserve stored whitespace and let long
 headwords, variants, definitions, and examples wrap. Entries follow engine
 order, including separate homographs.
 
-A polite status region uses canonical metadata for its initial empty notice.
-After submission it reports the actual load and result state. Provide Retry
-beside a load error. The
+A persistent polite status region starts empty and reports the actual state
+after submission. Use a short, static loading line. Use a compact heading
+and supporting sentence for a valid empty dataset, no match, or a failed
+load. Keep these messages in the existing results column. Show a blue
+**Try again** button after failures, with a visible focus outline and a
+minimum 44 px target. Keep the submitted query and entry list outside the
+live region. Let long queries wrap. The
 [search integration guide](DICTIONARY_SEARCH.md#search-form-and-results)
 describes the form and result responsibilities.
 
@@ -99,9 +103,9 @@ entry presentation.
   populated test states. Check 200% browser zoom, keyboard interaction,
   wrapping, contrast and clipping. Keep review images in ignored Playwright
   output. Entry and layout changes require owner visual approval before merge.
-- Use text and semantics to signal status. Future search views should preserve
-  the raw query and selected direction when load errors offer Retry and keep
-  loading, valid empty data and no-match feedback distinct.
+- Use text and semantics to signal status. Keep the form available during
+  loading and preserve the submitted query and direction during retry.
+  Check the loading, empty, no-match, and error states with motion reduced.
 
 Review the production export under `/openfalam/` when changing the shell.
 System fonts and the static shell keep this foundation lightweight. Final
