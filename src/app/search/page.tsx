@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import { DictionarySearch } from "../../features/dictionary/dictionary-search-view";
+
+export const metadata: Metadata = {
+  title: "Dictionary search | OpenFalam",
+};
 
 export default function SearchPage() {
   return (

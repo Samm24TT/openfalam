@@ -102,6 +102,10 @@ export function DictionarySearch() {
         : undefined);
   const dictionary = useRef<Promise<Dictionary> | null>(null);
   const resultsHeading = useRef<HTMLHeadingElement>(null);
+  const isFalamQuery = query?.direction === "falam-to-english";
+  const queryLanguage = isFalamQuery ? "cfm" : "en";
+  const spokenQuery = query?.text.trim().replace(/\s+/gu, " ") ?? "";
+  const preview = spokenQuery.match(/^.{1,40}/u)?.[0] ?? "";
 
   useEffect(() => {
     if (!query || service) return;
@@ -196,13 +200,22 @@ export function DictionarySearch() {
                   : "Loading dictionary…"}
               </p>
             ))}
+          {query && service && (
+            <span className="sr-only">
+              {" "}
+              {isFalamQuery ? "Falam to English" : "English to Falam"} for “
+              <span lang={queryLanguage}>
+                {preview}
+                {preview.length < spokenQuery.length ? "…" : ""}
+              </span>
+              ”.
+            </span>
+          )}
         </div>
         {query && (
           <p className="mt-1 text-sm wrap-anywhere whitespace-pre-wrap">
-            {query.direction === "falam-to-english"
-              ? "Falam–English"
-              : "English–Falam"}{" "}
-            for “{query.text}”
+            {isFalamQuery ? "Falam–English" : "English–Falam"} for “
+            <span lang={queryLanguage}>{query.text}</span>”
           </p>
         )}
         {query && failure && (

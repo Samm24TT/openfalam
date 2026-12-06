@@ -136,6 +136,7 @@ test.describe("isolated released dataset", () => {
   test("downloads the approved artifact bytes and filename with native browser behavior", async ({
     page,
     baseURL,
+    browserName,
   }) => {
     if (!baseURL) throw new Error("The static export test requires a base URL");
     // This explicitly non-linguistic release exists only on the test server.
@@ -170,8 +171,11 @@ test.describe("isolated released dataset", () => {
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBe(320);
       await link.focus();
-      await page.keyboard.press("Tab");
-      await page.keyboard.press("Shift+Tab");
+      // Windows WebKit tests link activation with explicit focus.
+      if (browserName !== "webkit") {
+        await page.keyboard.press("Tab");
+        await page.keyboard.press("Shift+Tab");
+      }
       await expect(link).toBeFocused();
       await expect(link).toHaveCSS("outline-style", "solid");
       const [download] = await Promise.all([
