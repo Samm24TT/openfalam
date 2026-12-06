@@ -7,6 +7,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import metadata from "../../../data/metadata.json";
 import { loadBrowserDictionary } from "./browser-dictionary";
 import type { RankedSearchResult } from "./dictionary-search";
 import { SearchForm } from "./search-form";
@@ -14,6 +15,7 @@ import type { SearchQuery } from "./search-index";
 import { SearchResults } from "./search-results";
 
 type Dictionary = Awaited<ReturnType<typeof loadBrowserDictionary>>;
+const emptyDatasetMessage = "The dictionary has no verified entries yet.";
 type Outcome =
   | { query: SearchQuery; status: "error" }
   | {
@@ -44,7 +46,7 @@ function searchStatus(outcome: Outcome | null) {
   if (!outcome) return "Loading the dictionary…";
   if (outcome.status === "error") return "The dictionary could not load.";
   if (outcome.dictionary.entries.length === 0) {
-    return "The dictionary has no verified entries yet.";
+    return emptyDatasetMessage;
   }
   if (outcome.results.length === 0) return "No matching entries.";
   return outcome.results.length === 1
@@ -111,24 +113,23 @@ export function DictionarySearch() {
   }
 
   return (
-    <section
-      id="dictionary"
-      aria-labelledby="dictionary-heading"
-      className="mt-4 sm:mt-8"
-    >
-      <div className="border-l-4 border-accent bg-surface p-4 sm:p-7 lg:px-9">
-        <div className="max-w-3xl">
-          <h2
-            id="dictionary-heading"
-            className="text-2xl font-semibold tracking-tight sm:text-3xl"
-          >
-            Dictionary search
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed">
-            Search by Falam headword or English meaning.
-          </p>
+    <section id="dictionary" aria-label="Dictionary search">
+      <div className="rounded-lg bg-ink px-4 py-6 text-canvas sm:px-8 sm:py-9 lg:py-10">
+        <div className="mx-auto max-w-3xl">
+          <div className="text-center">
+            <p className="text-xs font-semibold tracking-[0.14em] text-surface uppercase">
+              Language without barriers
+            </p>
+            <h1 className="mt-2 text-3xl leading-tight font-bold tracking-tight text-balance sm:text-4xl lg:text-5xl">
+              Discover the Falam language.
+              <span className="sr-only"> Falam–English Dictionary</span>
+            </h1>
+            <p className="mt-2 text-sm leading-relaxed text-surface sm:text-base">
+              A free and open dictionary for our community.
+            </p>
+          </div>
           <noscript>
-            <p className="mt-2 text-sm">
+            <p className="mt-3 text-center text-sm text-surface">
               Dictionary search requires JavaScript.
             </p>
           </noscript>
@@ -136,18 +137,18 @@ export function DictionarySearch() {
         </div>
       </div>
 
-      <div className="max-w-3xl">
+      <div className="mx-auto max-w-3xl">
         {query && (
           <h2
             ref={resultsHeading}
             tabIndex={-1}
-            className="mt-6 text-xl font-semibold tracking-tight sm:text-2xl"
+            className="mt-6 text-xl font-semibold tracking-tight sm:mt-8 sm:text-2xl"
           >
             Search results
           </h2>
         )}
         <div role="status" className={query ? "mt-2 wrap-anywhere" : undefined}>
-          {query && (
+          {query ? (
             <>
               <p className="font-medium">{searchStatus(latestOutcome)}</p>
               <p className="mt-1 text-sm whitespace-pre-wrap">
@@ -157,7 +158,11 @@ export function DictionarySearch() {
                 for “{query.text}”
               </p>
             </>
-          )}
+          ) : metadata.entryCount === 0 ? (
+            <p className="mt-3 text-center text-sm leading-relaxed">
+              {emptyDatasetMessage}
+            </p>
+          ) : null}
         </div>
         {query && latestOutcome?.status === "error" && (
           <button

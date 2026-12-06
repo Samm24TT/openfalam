@@ -13,18 +13,26 @@ test("loads the production homepage and its stylesheet", async ({ page }) => {
   expect(css.ok()).toBe(true);
 
   await expect(
-    page.getByRole("heading", { level: 1, name: "Falam–English Dictionary" }),
+    page.getByRole("heading", {
+      level: 1,
+      name: "Discover the Falam language. Falam–English Dictionary",
+    }),
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: "OpenFalam", exact: true }),
   ).toHaveAttribute("href", "/openfalam/");
   await expect(
-    page.getByText("Search by Falam headword or English meaning."),
+    page.getByText("A free and open dictionary for our community."),
   ).toBeVisible();
   await expect(
     page.getByRole("region", { name: "Open dataset" }),
   ).toBeVisible();
-  await expect(page.getByRole("region", { name: "Contribute" })).toBeVisible();
+  await expect(
+    page.getByRole("region", { name: "Community project" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Built for everyone." }),
+  ).toBeVisible();
   await expect(page.getByRole("contentinfo")).toBeVisible();
 });
 
@@ -44,6 +52,9 @@ test.describe("static shell navigation", () => {
     await expect(page.getByRole("main")).toBeFocused();
 
     const navigation = page.getByRole("navigation", { name: "Primary" });
+    await expect(
+      navigation.getByRole("link", { name: "GitHub" }),
+    ).toHaveAttribute("href", "https://github.com/Samm24TT/openfalam");
     for (const [label, fragment] of [
       ["Dictionary", "dictionary"],
       ["Dataset", "dataset"],

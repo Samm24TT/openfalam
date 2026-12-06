@@ -6,16 +6,27 @@ The [design system](DESIGN_SYSTEM.md) documents the approved foundation.
 Directions A–C and their wireframes are retained as exploration history and
 use bracketed labels in place of linguistic content.
 
+## Approved Template D refinement
+
+After reviewing the M4-03 desktop and mobile screenshots, the owner approved
+M4-03A to bring the working interface closer to the modern community language
+platform. A compact masthead leads into one centered navy hero with the bilingual
+search form built in. The Color Hunt palette stays exact. A light segmented
+direction control and solid blue Search action establish the interaction
+hierarchy. Below the hero, **Built for everyone.** groups the bilingual
+dictionary, open dataset, and community project. Results remain a quiet
+single-column reading area. The [design system](DESIGN_SYSTEM.md) defines the
+approved composition and review checks. The refinement awaits visual approval.
+
 ## Homepage before M4-01
 
 Chromium inspection of the [live homepage](https://samm24tt.github.io/openfalam/)
 at 1440 × 900 and 320 × 640 confirmed that the wordmark, subtitle, mission and
-development notice fit without horizontal overflow. The current system-font
+development notice fit without horizontal overflow. The system-font
 layout centers this content vertically, with the desktop heading starting at
 319 px from the top. The browser loaded the stylesheet under `/openfalam/` and
-made no external font or dictionary requests. The landing page has no search
-controls. A compact header and a search form near the top would make lookup the
-first action while keeping the mission and dataset status easy to find.
+made no external font or dictionary requests. At that checkpoint, the landing
+page had no search controls.
 
 ## A. Editorial dictionary
 

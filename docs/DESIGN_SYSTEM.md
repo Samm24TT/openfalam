@@ -1,65 +1,76 @@
 # OpenFalam design system
 
-The owner approved **Direction D** for OpenFalam. The site should feel like a
-calm, modern open language platform. Put dictionary tasks first and use
-typography, spacing, and rules to distinguish content. The project uses the
-existing Next.js App Router, Tailwind CSS, and static GitHub Pages export.
+The owner approved **Template D**, a modern community language platform,
+and approved M4-03A to refine the composition after reviewing the working
+search interface. Put dictionary tasks first and use typography, spacing,
+and rules to distinguish content. The project uses the existing Next.js App
+Router, Tailwind CSS, and static GitHub Pages export.
 
 ## Color
 
-The approved palette is exposed as Tailwind theme tokens in
+The approved Color Hunt palette is exposed as Tailwind theme tokens in
 [`src/app/globals.css`](../src/app/globals.css).
 
-| Token     | Color     | Role                                                                            |
-| --------- | --------- | ------------------------------------------------------------------------------- |
-| `canvas`  | `#F9F7F7` | Page background and light foreground on ink.                                    |
-| `surface` | `#DBE2EF` | Grouped content and quiet dividers.                                             |
-| `accent`  | `#3F72AF` | Underlined links on canvas, strong rules, and focus outlines on light surfaces. |
-| `ink`     | `#112D4E` | Headings, body copy, form labels, and wordmark.                                 |
+| Token     | Color     | Role                                                                                              |
+| --------- | --------- | ------------------------------------------------------------------------------------------------- |
+| `canvas`  | `#F9F7F7` | Page and input surfaces, hero heading, and foreground on accent.                                  |
+| `surface` | `#DBE2EF` | Direction tray, supporting text and control boundaries on the hero, and quiet dividers on canvas. |
+| `accent`  | `#3F72AF` | Primary action, selected direction, links and placeholder text on canvas.                         |
+| `ink`     | `#112D4E` | Navy hero and wordmark tile, dark text on light surfaces, and direction focus outline.            |
 
-Ink has 13.04:1 contrast on canvas and 10.69:1 on surface. Accent has 4.64:1
-on canvas and 3.81:1 on surface. Use ink for normal-sized text on surface.
-Use accent for a boundary that carries meaning on a light background. The
-canvas and surface pair has 1.22:1 contrast and serves as decoration only.
+Canvas and surface against ink provide 13.04:1 and 10.69:1 contrast. Canvas
+text on accent and accent text on canvas provide 4.64:1. The filled blue
+action has a pale border because accent against ink alone is 2.81:1. The
+selected segment contrasts 3.81:1 with its tray and also uses a heavier
+underlined label. Use the pale focus outline on navy and the ink outline
+inside the direction tray and input surface. The disabled Search background
+uses 55% accent over ink to keep the action recognizable while the dashed
+border and muted fill distinguish it from the enabled button.
 
 ## Type, spacing and shape
 
-- Use the `font-sans` system stack. Start with 30 px for the page heading at
-  320 px, then 48 and 60 px at wider breakpoints. Use 20–30 px section
-  headings, 16–18 px body text, and 14 px navigation and supporting labels.
+- Use the `font-sans` system stack. Center the 30 px hero heading on phones,
+  scale it to 36 px on tablets and cap it at 48 px on desktop. Use 18–30 px
+  section headings, 16 px body text, and 14 px navigation and supporting labels.
   Size text in `rem`, keep readable line heights, and limit body copy with
   `max-w-prose`. Preserve diacritics and test verified Falam text when available.
 - Use a 4 px spacing unit (`0.25rem` at the default font size). Typical gaps
   are 8–16 px within groups and 24–40 px between groups. Let text wrap as the
   viewport narrows or the user zooms.
-- Use square content sections and a 4 px `rounded-control` radius where it
-  softens a small control, focus target, or the wordmark tile. Use backgrounds
-  and rules for hierarchy. The shell uses no shadows, gradients, or motion.
+- Use an 8 px hero radius, a 6 px direction tray radius, and a 4 px control
+  radius. Use simple rules between square supporting sections. The shell
+  uses no shadows, gradients, or motion.
 
 ## Application shell and components
 
 The root layout owns the wordmark, primary navigation, main landmark, and
-project footer. The `site-container` utility limits width to 72 rem with
-fluid 20–48 px gutters. Navigation stays visible on narrow screens and wraps
-when it needs space. A desktop masthead places the navigation beside the
-wordmark. The homepage presents the dictionary before the dataset and
-contribution sections, which stack below 40 rem.
+project footer. The `site-container` limits width to 72 rem with fluid
+20–48 px gutters. The masthead keeps Dictionary, Dataset, Contribute, and
+GitHub visible on phones and puts them beside the wordmark on wider screens.
+The temporary OF tile remains the project mark pending a logo decision.
 
-The dictionary section contains the bilingual form and leads the homepage.
-Use a visible legend and a native radio group for direction. A checked radio
-and a heavier label identify the active direction. Keep the input label visible
-and update it with the placeholder when the source language changes. The form
-stacks the input and actions on phones and uses one row at wider widths. Keep
-focus visible, use 44 px targets for direction labels and actions, and put
-submission feedback in a polite status region.
+The homepage and search route share a compact, centered navy hero. Use the
+approved introductory line, heading, and subtitle above the bilingual form.
+The native radio group has a programmatic legend and two visible language
+labels with arrows. Keep the direction label and placeholder synchronized.
+The light search field keeps Clear inside its trailing space without covering
+the query text. Search is full-width below the field on phones and sits beside
+it at 40 rem and above. The disabled state uses the muted fill and dashed
+pale border. The enabled action uses solid blue.
+
+Below the search area, **Built for everyone.** introduces the bilingual
+dictionary, open dataset, and community project. Use a three-column grid
+from 48 rem and stack it on phones. Use concise copy and retain the dataset
+and contribution guide links, including the role of linguistic review.
 
 Place results in a single column below the form, with a submitted-query
 summary, a heading per headword, numbered senses, and thin dividers between
 entries. Use language tags for original Falam and English definition text.
 Long headwords, variants, and definitions must wrap at narrow widths. The
 result list follows the engine order and keeps separate homographs. A polite
-status region distinguishes a valid empty snapshot, no matches, and load
-failure. Provide Retry beside the error. The
+status region uses canonical metadata for its initial empty notice. After
+submission it reports the actual load and result state. Provide Retry
+beside a load error. The
 [search integration guide](DICTIONARY_SEARCH.md#search-form-and-results)
 describes the form and result responsibilities.
 
@@ -71,12 +82,14 @@ download and detailed entry views belong to later milestones.
 - Target [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/). Provide a visible-on-focus
   skip link, labeled navigation, one page heading, meaningful section headings,
   and a predictable reading and tab order.
-- Use the 2 px focus outline with 3 px offset on light surfaces. Keep focused
-  controls in view, preserve link underlines where needed, and give standalone
-  controls a 44 px minimum target height. Test color pairings for new states.
-- Inspect at 320 px and a desktop width. Check text wrapping, zoom, keyboard
-  interaction and forced colors during UI review. Preserve readable text and
-  access to navigation without JavaScript.
+- Give direction segments, navigation links and search actions at least
+  44 px height. Keep the visible focus outline, skip link and native arrow-key
+  behavior. Preserve access to navigation without JavaScript.
+- Compare before and after at 320 × 640, 375 × 812, 393 × 852, 768 × 1024,
+  1024 × 768 and 1440 × 900. Include the empty dataset and intercepted
+  populated test states. Check 200% browser zoom, keyboard interaction,
+  wrapping, contrast and clipping. Keep review images in ignored Playwright
+  output. Owner visual approval is required before merging this refinement.
 - Use text and semantics to signal status. Future search views should preserve
   the raw query and selected direction when load errors offer Retry and keep
   loading, valid empty data and no-match feedback distinct.

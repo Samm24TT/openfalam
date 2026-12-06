@@ -9,9 +9,12 @@ test("defaults to Falam and keeps the query when the direction changes", async (
   const input = form.getByRole("searchbox");
   const query = "  Test Query!  ";
 
-  const falam = directions.getByRole("radio", { name: "Falam–English" });
-  const english = directions.getByRole("radio", { name: "English–Falam" });
+  const falam = directions.getByRole("radio", { name: "Falam → English" });
+  const english = directions.getByRole("radio", { name: "English → Falam" });
   await expect(falam).toBeChecked();
+  await expect(
+    directions.getByText("Falam → English", { exact: true }),
+  ).toHaveCSS("background-color", "rgb(63, 114, 175)");
   await expect(input).not.toBeFocused();
   await expect(input).toHaveAccessibleName("Search for a Falam word");
   await expect(input).toHaveAttribute("placeholder", "Enter a Falam word");
@@ -20,6 +23,9 @@ test("defaults to Falam and keeps the query when the direction changes", async (
   await english.check();
   await expect(english).toBeChecked();
   await expect(falam).not.toBeChecked();
+  await expect(
+    directions.getByText("English → Falam", { exact: true }),
+  ).toHaveCSS("text-decoration-line", "underline");
   await expect(input).toHaveAccessibleName("Search for an English word");
   await expect(input).toHaveAttribute("placeholder", "Enter an English word");
   await expect(input).toHaveValue(query);
@@ -47,12 +53,16 @@ test("blocks blank queries and distinguishes the canonical empty dataset on subm
 
   await expect(submit).toBeDisabled();
   await input.press("Enter");
-  await expect(status).toBeEmpty();
+  await expect(status).toHaveText(
+    "The dictionary has no verified entries yet.",
+  );
   expect(snapshotRequests).toEqual([]);
   await input.fill("   ");
   await expect(submit).toBeDisabled();
   await input.press("Enter");
-  await expect(status).toBeEmpty();
+  await expect(status).toHaveText(
+    "The dictionary has no verified entries yet.",
+  );
 
   await input.fill("Neutral test query");
   await expect(submit).toBeEnabled();
@@ -74,18 +84,21 @@ test("supports native keyboard direction changes, Enter and clearing the query",
   const dictionary = page.getByRole("region", { name: "Dictionary search" });
   const form = dictionary.getByRole("search", { name: "Dictionary" });
   const input = form.getByRole("searchbox");
-  const falam = form.getByRole("radio", { name: "Falam–English" });
-  const english = form.getByRole("radio", { name: "English–Falam" });
+  const falam = form.getByRole("radio", { name: "Falam → English" });
+  const english = form.getByRole("radio", { name: "English → Falam" });
   const clear = form.getByRole("button", { name: "Clear", exact: true });
   await expect(clear).toHaveCount(0);
 
   await page
     .getByRole("navigation", { name: "Primary" })
-    .getByText("Contribute")
+    .getByRole("link", { name: "GitHub" })
     .focus();
   await page.keyboard.press("Tab");
   await expect(falam).toBeFocused();
-  await expect(falam).toHaveCSS("outline-style", "solid");
+  await expect(form.getByText("Falam → English", { exact: true })).toHaveCSS(
+    "outline-style",
+    "solid",
+  );
   await page.keyboard.press("ArrowRight");
   await expect(english).toBeFocused();
   await expect(english).toBeChecked();
@@ -121,7 +134,7 @@ test("keeps direction labels and search controls usable at supported widths", as
   const navigation = page.getByRole("navigation", { name: "Primary" });
   await form.getByRole("searchbox").fill("Test query");
 
-  for (const width of [320, 375, 768, 1024, 1440]) {
+  for (const width of [320, 375, 393, 768, 1024, 1440]) {
     await test.step(`${width}px viewport`, async () => {
       await page.setViewportSize({ width, height: 640 });
       expect(
@@ -130,7 +143,7 @@ test("keeps direction labels and search controls usable at supported widths", as
       const nav = await navigation.boundingBox();
       const controls = await form.boundingBox();
       expect(controls!.y).toBeGreaterThanOrEqual(nav!.y + nav!.height);
-      for (const label of ["Falam–English", "English–Falam"]) {
+      for (const label of ["Falam → English", "English → Falam"]) {
         const option = form.getByText(label, { exact: true });
         await expect(option).toBeInViewport();
         expect((await option.boundingBox())!.height).toBeGreaterThanOrEqual(44);

@@ -4,6 +4,9 @@
 /AGENTS.md
 /TECHNICAL_DEBT.md
 
+# Keep the pinned third-party skill byte-identical to upstream.
+/.agents/skills/frontend-design/
+
 # Generated files and build outputs
 /.next/
 /out/
