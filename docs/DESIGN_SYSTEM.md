@@ -24,7 +24,7 @@ canvas and surface pair has 1.22:1 contrast and serves as decoration only.
 
 ## Type, spacing and shape
 
-- Use the `font-sans` system stack. Start with 36 px for the page heading at
+- Use the `font-sans` system stack. Start with 30 px for the page heading at
   320 px, then 48 and 60 px at wider breakpoints. Use 20–30 px section
   headings, 16–18 px body text, and 14 px navigation and supporting labels.
   Size text in `rem`, keep readable line heights, and limit body copy with
@@ -45,13 +45,20 @@ when it needs space. A desktop masthead places the navigation beside the
 wordmark. The homepage presents the dictionary before the dataset and
 contribution sections, which stack below 40 rem.
 
-The dictionary section anchors the future search controls and results. In
-M4-01 it presents the current availability and planned directions as text.
-The dataset and contribution sections link to existing documentation. A public
-download and entry views belong to later milestones. Use headings and content
-grouping to show hierarchy, native links for navigation and native buttons for
-actions. The [browser API guide](DICTIONARY_SEARCH.md#browser-integration)
-covers future search state, direction selection, and result resolution.
+The dictionary section contains the bilingual form and leads the homepage.
+Use a visible legend and a native radio group for direction. A checked radio
+and a heavier label identify the active direction. Keep the input label visible
+and update it with the placeholder when the source language changes. The form
+stacks the input and actions on phones and uses one row at wider widths. Keep
+focus visible, use 44 px targets for direction labels and actions, and put
+submission feedback in a polite status region.
+
+The preview explains that lookup is still being prepared. The dataset and
+contribution sections link to existing documentation. A public download and
+entry views belong to later milestones. Use headings and content grouping to
+show hierarchy, native links for navigation and native buttons for actions.
+The [search form handoff](DICTIONARY_SEARCH.md#search-form-handoff) describes
+what the form owns and how to connect it to lookup and result views.
 
 ## Accessibility and responsive review
 
