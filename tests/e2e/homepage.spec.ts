@@ -55,18 +55,24 @@ test.describe("static shell navigation", () => {
     await expect(
       navigation.getByRole("link", { name: "GitHub" }),
     ).toHaveAttribute("href", "https://github.com/Samm24TT/openfalam");
-    for (const [label, fragment] of [
-      ["Dictionary", "dictionary"],
-      ["Dataset", "dataset"],
-      ["Contribute", "contribute"],
+    for (const [label, path, heading] of [
+      [
+        "Dictionary",
+        "/openfalam/#dictionary",
+        "Discover the Falam language. Falam–English Dictionary",
+      ],
+      ["Dataset", "/openfalam/dataset/", "OpenFalam Dictionary dataset"],
+      ["Contribute", "/openfalam/contribute/", "Contribute to OpenFalam"],
     ]) {
       const link = navigation.getByRole("link", { name: label });
-      await expect(link).toHaveAttribute("href", `/openfalam/#${fragment}`);
+      await expect(link).toHaveAttribute("href", path);
       expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(44);
       await link.focus();
       await page.keyboard.press("Enter");
-      await expect(page).toHaveURL(new RegExp(`/openfalam/#${fragment}$`));
-      await expect(page.locator(`#${fragment}`)).toBeInViewport();
+      await expect(page).toHaveURL(new RegExp(path + "$"));
+      await expect(
+        page.getByRole("heading", { level: 1, name: heading }),
+      ).toBeInViewport();
     }
   });
 });

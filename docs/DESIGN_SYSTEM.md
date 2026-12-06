@@ -86,9 +86,16 @@ live region. Let long queries wrap. The
 [search integration guide](DICTIONARY_SEARCH.md#search-form-and-results)
 describes the form and result responsibilities.
 
-The dataset and contribution sections link to existing documentation. Public
-downloads and optional individual entry routes are separate from inline
-entry presentation.
+The masthead links to the static dataset and contribution pages, and the
+footer links to About. Keep the homepage's original dataset and contribution
+anchors. Information pages reuse the shell and results reading width with
+left-aligned headings and restrained rules. Present dataset details as a
+description list, in one column on phones and two columns from 40 rem.
+Explain the pending release in text. Use a blue native download link only
+when an approved JSON artifact is available. Keep resource links underlined,
+allow names and versions to wrap, and preserve 44 px targets and visible
+keyboard focus. About links to the authoritative license texts. Contribute
+links to the existing issue forms and describes the owner's review process.
 
 ## Accessibility and responsive review
 

@@ -38,8 +38,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <ul className="flex flex-wrap gap-x-4 sm:gap-x-7">
                 {[
                   ["Dictionary", "/#dictionary"],
-                  ["Dataset", "/#dataset"],
-                  ["Contribute", "/#contribute"],
+                  ["Dataset", "/dataset/"],
+                  ["Contribute", "/contribute/"],
                 ].map(([label, href]) => (
                   <li key={href}>
                     <Link
@@ -71,6 +71,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <p className="font-semibold">OpenFalam Contributors</p>
             <nav aria-label="Project resources">
               <ul className="flex flex-wrap gap-x-5">
+                <li>
+                  <Link
+                    className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4 hover:text-accent"
+                    href="/about/"
+                    prefetch={false}
+                  >
+                    About
+                  </Link>
+                </li>
                 <li>
                   <a
                     className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-accent"
