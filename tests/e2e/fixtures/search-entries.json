@@ -1,0 +1,114 @@
+[
+  {
+    "id": "test-substring",
+    "headword": "[TEST START] [TEST CAFÉ-KEY]",
+    "language": "cfm",
+    "senses": [
+      {
+        "id": "test-s-substring",
+        "partOfSpeech": "numeral",
+        "definition": "[NON-LINGUISTIC SEARCH UI FIXTURE] Substring definition.",
+        "glosses": ["[TEST START] [TEST CAFÉ-KEY]"]
+      }
+    ],
+    "provenance": {
+      "sourceType": "original"
+    },
+    "reviewStatus": "verified",
+    "createdAt": "2026-01-01",
+    "updatedAt": "2026-01-01"
+  },
+  {
+    "id": "test-prefix",
+    "headword": "[TEST CAFÉ-KEY] [TEST PREFIX]",
+    "language": "cfm",
+    "senses": [
+      {
+        "id": "test-s-prefix",
+        "partOfSpeech": "verb",
+        "definition": "[NON-LINGUISTIC SEARCH UI FIXTURE] Prefix definition.",
+        "glosses": ["[TEST CAFÉ-KEY] [TEST PREFIX]"]
+      }
+    ],
+    "provenance": {
+      "sourceType": "original"
+    },
+    "reviewStatus": "verified",
+    "createdAt": "2026-01-01",
+    "updatedAt": "2026-01-01"
+  },
+  {
+    "id": "test-homograph-z",
+    "headword": "[TEST CAFÉ-KEY]",
+    "language": "cfm",
+    "senses": [
+      {
+        "id": "test-s-homograph-z",
+        "partOfSpeech": "noun",
+        "definition": "[NON-LINGUISTIC SEARCH UI FIXTURE] Second homograph.",
+        "glosses": ["[TEST CAFÉ-KEY]"]
+      }
+    ],
+    "provenance": {
+      "sourceType": "original"
+    },
+    "reviewStatus": "verified",
+    "createdAt": "2026-01-01",
+    "updatedAt": "2026-01-01"
+  },
+  {
+    "id": "test-homograph-a",
+    "headword": "[TEST CAFÉ-KEY]",
+    "language": "cfm",
+    "variants": ["[TEST CAFÉ-KEY]", "[TEST VARIANT]"],
+    "senses": [
+      {
+        "id": "test-s-homograph-a-weak",
+        "partOfSpeech": "noun",
+        "definition": "[NON-LINGUISTIC SEARCH UI FIXTURE] First homograph, prefix sense.",
+        "glosses": [
+          "[TEST CAFÉ-KEY] [TEST END]",
+          "[TEST START] [TEST CAFÉ-KEY]"
+        ]
+      },
+      {
+        "id": "test-s-homograph-a-best",
+        "partOfSpeech": "verb",
+        "definition": "[NON-LINGUISTIC SEARCH UI FIXTURE] First homograph, exact sense.",
+        "glosses": ["[TEST CAFÉ-KEY]", "[TEST CAFÉ-KEY] [TEST EXTRA]"]
+      },
+      {
+        "id": "test-s-homograph-a-other",
+        "partOfSpeech": "adjective",
+        "definition": "[NON-LINGUISTIC SEARCH UI FIXTURE] First homograph, unrelated sense.",
+        "glosses": ["[TEST UNRELATED]"]
+      }
+    ],
+    "provenance": {
+      "sourceType": "original"
+    },
+    "reviewStatus": "verified",
+    "createdAt": "2026-01-01",
+    "updatedAt": "2026-01-01"
+  },
+  {
+    "id": "test-distinct",
+    "headword": "[TEST WRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAP]",
+    "language": "cfm",
+    "variants": ["[TEST CAFÉ-KEY]"],
+    "senses": [
+      {
+        "id": "test-s-distinct",
+        "partOfSpeech": "adverb",
+        "definition": "[NON-LINGUISTIC SEARCH UI FIXTURE] WRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAPWRAP",
+        "glosses": ["[TEST CAFÉ-KEY]"]
+      }
+    ],
+    "provenance": {
+      "sourceType": "original"
+    },
+    "reviewStatus": "verified",
+    "createdAt": "2026-01-01",
+    "updatedAt": "2026-01-01"
+  }
+]

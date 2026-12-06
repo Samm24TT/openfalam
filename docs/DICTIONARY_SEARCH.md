@@ -124,29 +124,42 @@ The browser module uses native fetch and the existing in-memory search.
 The file loader, retired registry, and validation dependencies stay in the
 build process.
 
-## Search form handoff
+## Search form and results
 
 [`SearchForm`](../src/features/dictionary/search-form.tsx) owns the draft
 query and direction. Its `onSearch(query: SearchQuery): void` callback receives
 the selected direction and the exact text from the single-line input after a
-nonblank submission. An optional `descriptionId` links the form to help text.
-Falam–English is the default. Changing direction updates the label and
-placeholder and preserves draft text. Search and Enter submit the form. Clear
-empties the input, returns focus to it, and preserves the chosen direction.
-The form checks for whitespace-only input. The search engine handles
+nonblank submission. Falam–English is the default. Changing direction updates
+the label and placeholder and preserves draft text. Search and Enter submit
+the form. Clear empties the draft, returns focus to the input, and preserves
+the chosen direction and the last submitted result. The engine handles
 normalization of valid queries.
 
-Directions use a labeled radio group with native arrow-key behavior. A visible
-label names the input in each direction. The homepage preview uses a polite
-status region to explain availability after submission.
+The [search view](../src/features/dictionary/dictionary-search-view.tsx) runs on
+the homepage and on the static `/search/` route. A submission replaces the
+current URL's `q` and `direction` parameters in place. Links with a nonblank
+query restore the form and run that search when the page opens. Draft edits
+leave the submitted query, displayed results, and URL in place.
 
-In M4-03, replace the preview with a client component that passes `onSearch` to
-the form and owns loading, result and error state. Use the approved
-[routes and URL contract](ARCHITECTURE.md#routes), load `loadBrowserDictionary()`
-on demand, and reuse the returned service. Submit the callback's `SearchQuery`
-to `dictionary.search(query)` and resolve entries and matching senses through
-the existing API. Keep request failures distinct from an empty dataset or no
-matches. The preview's status is specific to M4-02.
+A mounted search view shares a single promise for the on-demand snapshot.
+Successful resolution retains the dictionary service and index for subsequent
+queries. Concurrent submissions share that same load, and only the active
+submission can supply the displayed outcome. A failed load clears the cached
+promise. Retry repeats the last submitted query, including its direction,
+even if the draft has changed. A polite status region announces loading,
+result counts, empty data, no matches, and load errors. Retry moves focus to
+the persistent results heading before the button disappears.
+
+[SearchResults](../src/features/dictionary/search-results.tsx) renders the
+ranked list in engine order. It resolves original headwords and variants from
+stable entry IDs. Falam–English displays all senses. English–Falam resolves
+only the matching sense IDs in their returned order, including weaker matches.
+Definitions and parts of speech belong to their individual senses.
+
+M4-04 can add entry detail and verified examples using the same stable ID
+references. Follow the [approved routes](ARCHITECTURE.md#routes) for direct
+entry links. Keep the results list concise and keep example rendering on the
+entry view.
 
 ## Synthetic performance check
 

@@ -19,7 +19,7 @@ test("loads the production homepage and its stylesheet", async ({ page }) => {
     page.getByRole("link", { name: "OpenFalam", exact: true }),
   ).toHaveAttribute("href", "/openfalam/");
   await expect(
-    page.getByText("Search and verified entries are still in development."),
+    page.getByText("Search by Falam headword or English meaning."),
   ).toBeVisible();
   await expect(
     page.getByRole("region", { name: "Open dataset" }),

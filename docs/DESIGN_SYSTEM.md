@@ -53,12 +53,18 @@ stacks the input and actions on phones and uses one row at wider widths. Keep
 focus visible, use 44 px targets for direction labels and actions, and put
 submission feedback in a polite status region.
 
-The preview explains that lookup is still being prepared. The dataset and
-contribution sections link to existing documentation. A public download and
-entry views belong to later milestones. Use headings and content grouping to
-show hierarchy, native links for navigation and native buttons for actions.
-The [search form handoff](DICTIONARY_SEARCH.md#search-form-handoff) describes
-what the form owns and how to connect it to lookup and result views.
+Place results in a single column below the form, with a submitted-query
+summary, a heading per headword, numbered senses, and thin dividers between
+entries. Use language tags for original Falam and English definition text.
+Long headwords, variants, and definitions must wrap at narrow widths. The
+result list follows the engine order and keeps separate homographs. A polite
+status region distinguishes a valid empty snapshot, no matches, and load
+failure. Provide Retry beside the error. The
+[search integration guide](DICTIONARY_SEARCH.md#search-form-and-results)
+describes the form and result responsibilities.
+
+The dataset and contribution sections link to existing documentation. A public
+download and detailed entry views belong to later milestones.
 
 ## Accessibility and responsive review
 
