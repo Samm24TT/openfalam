@@ -124,6 +124,30 @@ The browser module uses native fetch and the existing in-memory search.
 The file loader, retired registry, and validation dependencies stay in the
 build process.
 
+## Search form handoff
+
+[`SearchForm`](../src/features/dictionary/search-form.tsx) owns the draft
+query and direction. Its `onSearch(query: SearchQuery): void` callback receives
+the selected direction and the exact text from the single-line input after a
+nonblank submission. An optional `descriptionId` links the form to help text.
+Falam–English is the default. Changing direction updates the label and
+placeholder and preserves draft text. Search and Enter submit the form. Clear
+empties the input, returns focus to it, and preserves the chosen direction.
+The form checks for whitespace-only input. The search engine handles
+normalization of valid queries.
+
+Directions use a labeled radio group with native arrow-key behavior. A visible
+label names the input in each direction. The homepage preview uses a polite
+status region to explain availability after submission.
+
+In M4-03, replace the preview with a client component that passes `onSearch` to
+the form and owns loading, result and error state. Use the approved
+[routes and URL contract](ARCHITECTURE.md#routes), load `loadBrowserDictionary()`
+on demand, and reuse the returned service. Submit the callback's `SearchQuery`
+to `dictionary.search(query)` and resolve entries and matching senses through
+the existing API. Keep request failures distinct from an empty dataset or no
+matches. The preview's status is specific to M4-02.
+
 ## Synthetic performance check
 
 Run `pnpm data:export` and then

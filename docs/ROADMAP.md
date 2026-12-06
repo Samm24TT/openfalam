@@ -54,6 +54,9 @@ verified MVP dataset.
 
 ## M4 checkpoint
 
-The owner selected Direction D. M4-01 establishes the
-[design system and application shell](DESIGN_SYSTEM.md) and is ready for
-review. Interactive dictionary search and entry views remain later M4 work.
+The owner selected Direction D. M4-01 delivered the
+[design system and application shell](DESIGN_SYSTEM.md) in
+[PR #20](https://github.com/Samm24TT/openfalam/pull/20). Main verification and
+GitHub Pages deployment passed. M4-02 adds the
+[search form and direction controls](DICTIONARY_SEARCH.md#search-form-handoff)
+for review. Connecting lookup and presenting results belong to M4-03.
