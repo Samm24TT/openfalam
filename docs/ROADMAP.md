@@ -69,7 +69,13 @@ The owner gave engineering and visual approval for the
 branch protection in [PR #23](https://github.com/Samm24TT/openfalam/pull/23).
 Main verification, Pages deployment, and live desktop and mobile checks passed.
 
-M4-04 presents original headwords, spellings, numbered meanings, and
+The owner gave engineering and visual approval for M4-04. It presents
+original headwords, spellings, numbered meanings, and
 [bilingual examples](DICTIONARY_SEARCH.md#search-form-and-results) in search
-results and is pending engineering and owner visual review. M4-05 covers
-the broader state and accessibility review.
+results. [PR #24](https://github.com/Samm24TT/openfalam/pull/24) was
+squash-merged through branch protection. Main CI, Pages deployment, and live
+homepage, search, and canonical snapshot checks passed.
+
+M4-05 refines [loading, results, empty states, error messages, and retry](DICTIONARY_SEARCH.md#search-form-and-results)
+and is pending engineering and owner visual review. M4-06 follows with
+integration review across the static routes.

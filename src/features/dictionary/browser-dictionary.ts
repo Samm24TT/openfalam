@@ -1,6 +1,7 @@
-import type {
-  DatasetMetadata,
-  DictionaryEntry,
+import {
+  partsOfSpeech,
+  type DatasetMetadata,
+  type DictionaryEntry,
 } from "../../lib/dictionary/types";
 import { searchDictionary } from "./dictionary-search";
 import {
@@ -13,6 +14,19 @@ import {
 export interface PublicDictionarySnapshot {
   entries: readonly DictionaryEntry[];
   metadata: DatasetMetadata;
+}
+
+export type DictionaryLoadFailure = "network" | "http" | "json" | "snapshot";
+
+export class DictionaryLoadError extends Error {
+  constructor(
+    readonly kind: DictionaryLoadFailure,
+    message: string,
+    options?: ErrorOptions,
+  ) {
+    super(message, options);
+    this.name = "DictionaryLoadError";
+  }
 }
 
 export function createDictionarySearch(snapshot: PublicDictionarySnapshot) {
@@ -42,24 +56,36 @@ function isTextArray(value: unknown): value is string[] {
   );
 }
 
-function isSearchableEntry(value: unknown): boolean {
+function hasEntryShape(value: unknown): boolean {
   return (
     isRecord(value) &&
     typeof value.id === "string" &&
     typeof value.headword === "string" &&
+    value.language === "cfm" &&
     (value.variants === undefined || isTextArray(value.variants)) &&
     Array.isArray(value.senses) &&
+    value.senses.length > 0 &&
     value.senses.every(
       (sense: unknown) =>
         isRecord(sense) &&
         typeof sense.id === "string" &&
-        isTextArray(sense.glosses),
+        partsOfSpeech.some((category) => category === sense.partOfSpeech) &&
+        typeof sense.definition === "string" &&
+        isTextArray(sense.glosses) &&
+        (sense.examples === undefined ||
+          (Array.isArray(sense.examples) &&
+            sense.examples.every(
+              (example: unknown) =>
+                isRecord(example) &&
+                typeof example.falam === "string" &&
+                typeof example.english === "string",
+            ))),
     )
   );
 }
 
 function hasSnapshotShape(input: unknown): input is PublicDictionarySnapshot {
-  // Check the public envelope and fields needed to build the index.
+  // Check the public envelope and fields the index and entry view consume.
   // The build remains responsible for full schema and integrity validation.
   if (
     !isRecord(input) ||
@@ -78,7 +104,7 @@ function hasSnapshotShape(input: unknown): input is PublicDictionarySnapshot {
     metadata.targetLanguage === "en" &&
     metadata.license === "CC0-1.0" &&
     metadata.entryCount === entries.length &&
-    entries.every(isSearchableEntry)
+    entries.every(hasEntryShape)
   );
 }
 
@@ -88,11 +114,16 @@ export async function loadBrowserDictionary() {
   try {
     response = await fetch(url);
   } catch (cause) {
-    throw new Error(`Could not reach dictionary snapshot: ${url}`, { cause });
+    throw new DictionaryLoadError(
+      "network",
+      `Could not reach dictionary snapshot: ${url}`,
+      { cause },
+    );
   }
 
   if (!response.ok) {
-    throw new Error(
+    throw new DictionaryLoadError(
+      "http",
       `Could not load dictionary snapshot (${response.status}): ${url}`,
     );
   }
@@ -101,10 +132,17 @@ export async function loadBrowserDictionary() {
   try {
     snapshot = await response.json();
   } catch (cause) {
-    throw new Error(`Dictionary snapshot is not valid JSON: ${url}`, { cause });
+    throw new DictionaryLoadError(
+      "json",
+      `Dictionary snapshot is not valid JSON: ${url}`,
+      { cause },
+    );
   }
   if (!hasSnapshotShape(snapshot)) {
-    throw new Error(`Unexpected dictionary snapshot structure: ${url}`);
+    throw new DictionaryLoadError(
+      "snapshot",
+      `Unexpected dictionary snapshot structure: ${url}`,
+    );
   }
 
   return createDictionarySearch(snapshot);

@@ -97,13 +97,13 @@ Use `loadBrowserDictionary()` from
 `src/features/dictionary/browser-dictionary.ts` in a client component. It
 fetches the [validated public snapshot](DICTIONARY_DATASET.md#public-browser-snapshot)
 from the configured base path (`/openfalam/dictionary.json` in production).
-Call it on demand when opening the dictionary view. Keep the returned service
+Call it on demand when a search is submitted or restored from a URL. Keep the returned service
 in component state or share it with the search view for the lifetime of the
 loaded snapshot.
 
-The loader rejects on a network failure, a non-successful HTTP response,
-invalid JSON, or an unexpected snapshot shape. It checks the public envelope,
-metadata and entry count, and the fields the index and ID lookup consume.
+The loader rejects with a `DictionaryLoadError` whose `kind` is `network`,
+`http`, `json`, or `snapshot`. It checks the public envelope, metadata,
+entry count, and the fields used by the index and entry view.
 Full schema and dataset integrity validation run before export. A valid empty
 snapshot loads successfully and returns no search results.
 
@@ -141,14 +141,23 @@ current URL's `q` and `direction` parameters in place. Links with a nonblank
 query restore the form and run that search when the page opens. Draft edits
 leave the submitted query, displayed results, and URL in place.
 
-A mounted search view shares a single promise for the on-demand snapshot.
-Successful resolution retains the dictionary service and index for subsequent
-queries. Concurrent submissions share that same load, and only the active
-submission can supply the displayed outcome. A failed load clears the cached
-promise. Retry repeats the last submitted query, including its direction,
-even if the draft has changed. A polite status region announces loading,
-result counts, empty data, no matches, and load errors. Retry moves focus to
-the persistent results heading before the button disappears.
+Before submission, the form is ready and the status region is empty. After
+submission, the view shows loading, a count for matching entries, a notice
+for a valid empty snapshot, or spelling and direction guidance for a no-match
+search on a populated dataset. Network errors suggest checking connectivity.
+HTTP errors report that the site could not provide the dictionary. Invalid
+JSON and unexpected data share a message about unreadable dictionary data.
+
+A mounted search view shares the pending snapshot promise and retains the
+loaded service and index for later queries. Only the active submission uses
+the load outcome. A failed load clears the promise. **Try again** repeats the
+failed query and direction while preserving draft changes. A new submission
+can take over during retry without starting a second concurrent request.
+
+One persistent polite status region announces short updates. The query summary
+and entries stay outside it. Form submission leaves focus where the user put
+it. A focused retry button hands focus to the persistent results heading when
+it disappears.
 
 [SearchResults](../src/features/dictionary/search-results.tsx) renders the
 ranked list in engine order and resolves the original entries and senses
@@ -167,10 +176,10 @@ has no examples has no example block.
 
 Full entries are available through Falam–English results. Individual entry
 links remain optional under the [approved architecture](ARCHITECTURE.md#routes).
-For M4-05, keep the result and entry components as the content layer while
-reviewing loading, empty, no-match, and failure states, keyboard focus, and
-status announcements in the search view. Preserve the current snapshot
-lifecycle and the distinction between no matches and load failures.
+For M4-06, carry the tested state and focus behavior forward into the
+integration review. Repeat the keyboard and narrow-viewport journey across
+both static routes. The verified dataset and its release benchmark remain
+separate gates.
 
 ## Synthetic performance check
 

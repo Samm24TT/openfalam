@@ -7,23 +7,48 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import metadata from "../../../data/metadata.json";
-import { loadBrowserDictionary } from "./browser-dictionary";
-import type { RankedSearchResult } from "./dictionary-search";
+import {
+  DictionaryLoadError,
+  loadBrowserDictionary,
+  type DictionaryLoadFailure,
+} from "./browser-dictionary";
 import { SearchForm } from "./search-form";
 import type { SearchQuery } from "./search-index";
 import { SearchResults } from "./search-results";
 
 type Dictionary = Awaited<ReturnType<typeof loadBrowserDictionary>>;
-const emptyDatasetMessage = "The dictionary has no verified entries yet.";
 type Outcome =
-  | { query: SearchQuery; status: "error" }
-  | {
-      query: SearchQuery;
-      status: "ready";
-      dictionary: Dictionary;
-      results: RankedSearchResult[];
-    };
+  | { status: "error"; query: SearchQuery; kind: DictionaryLoadFailure }
+  | { status: "ready"; dictionary: Dictionary };
+
+const emptyNotice = {
+  title: "No verified entries yet",
+  detail:
+    "The first dictionary entries will be published after linguistic review.",
+};
+const noMatchNotice = {
+  title: "No matching entries",
+  detail:
+    "Check your spelling, try a shorter query or change the search direction.",
+};
+const unreadableSnapshot = {
+  title: "Dictionary temporarily unavailable",
+  detail:
+    "The dictionary data could not be read correctly. Please try again later.",
+};
+const loadNotices = {
+  network: {
+    title: "Unable to load the dictionary",
+    detail: "Check your internet connection and try again.",
+  },
+  http: {
+    title: "Dictionary temporarily unavailable",
+    detail:
+      "The website could not provide the dictionary. Please try again later.",
+  },
+  json: unreadableSnapshot,
+  snapshot: unreadableSnapshot,
+};
 
 function subscribeToLocation(notify: () => void) {
   window.addEventListener("popstate", notify);
@@ -40,18 +65,6 @@ function readQuery(search: string): SearchQuery | undefined {
       ? "english-to-falam"
       : "falam-to-english";
   return { direction, text };
-}
-
-function searchStatus(outcome: Outcome | null) {
-  if (!outcome) return "Loading the dictionary…";
-  if (outcome.status === "error") return "The dictionary could not load.";
-  if (outcome.dictionary.entries.length === 0) {
-    return emptyDatasetMessage;
-  }
-  if (outcome.results.length === 0) return "No matching entries.";
-  return outcome.results.length === 1
-    ? "1 entry found."
-    : outcome.results.length + " entries found.";
 }
 
 export function DictionarySearch() {
@@ -71,12 +84,27 @@ export function DictionarySearch() {
   const query =
     submitted?.search === locationSearch ? submitted.query : locationQuery;
   const [outcome, setOutcome] = useState<Outcome | null>(null);
-  const latestOutcome = outcome?.query === query ? outcome : null;
+  const service = outcome?.status === "ready" ? outcome.dictionary : null;
+  const results = useMemo(
+    () => (query && service ? service.search(query) : undefined),
+    [query, service],
+  );
+  const failure =
+    outcome?.status === "error" && outcome.query === query
+      ? loadNotices[outcome.kind]
+      : undefined;
+  const notice =
+    failure ??
+    (service?.entries.length === 0
+      ? emptyNotice
+      : results?.length === 0
+        ? noMatchNotice
+        : undefined);
   const dictionary = useRef<Promise<Dictionary> | null>(null);
   const resultsHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    if (!query) return;
+    if (!query || service) return;
     let current = true;
 
     // Keep both the in-flight and resolved promise. A failed request can be retried.
@@ -85,24 +113,23 @@ export function DictionarySearch() {
       throw error;
     });
     void dictionary.current.then(
-      (service) => {
+      (loaded) => {
+        if (current) setOutcome({ status: "ready", dictionary: loaded });
+      },
+      (error: unknown) => {
         if (!current) return;
         setOutcome({
           query,
-          status: "ready",
-          dictionary: service,
-          results: service.search(query),
+          status: "error",
+          kind: error instanceof DictionaryLoadError ? error.kind : "snapshot",
         });
-      },
-      () => {
-        if (current) setOutcome({ query, status: "error" });
       },
     );
 
     return () => {
       current = false;
     };
-  }, [query]);
+  }, [query, service]);
 
   function submit(nextQuery: SearchQuery) {
     const url = new URL(window.location.href);
@@ -147,42 +174,54 @@ export function DictionarySearch() {
             Search results
           </h2>
         )}
-        <div role="status" className={query ? "mt-2 wrap-anywhere" : undefined}>
-          {query ? (
-            <>
-              <p className="font-medium">{searchStatus(latestOutcome)}</p>
-              <p className="mt-1 text-sm whitespace-pre-wrap">
-                {query.direction === "falam-to-english"
-                  ? "Falam–English"
-                  : "English–Falam"}{" "}
-                for “{query.text}”
+        <div
+          role="status"
+          aria-atomic="true"
+          className={query ? "mt-2" : undefined}
+        >
+          {query &&
+            (notice ? (
+              <>
+                <h3 className="font-semibold">{notice.title}</h3>
+                <p className="mt-1 max-w-prose text-sm leading-relaxed">
+                  {notice.detail}
+                </p>
+              </>
+            ) : (
+              <p className="font-medium">
+                {results
+                  ? results.length === 1
+                    ? "1 entry found."
+                    : `${results.length} entries found.`
+                  : "Loading dictionary…"}
               </p>
-            </>
-          ) : metadata.entryCount === 0 ? (
-            <p className="mt-3 text-center text-sm leading-relaxed">
-              {emptyDatasetMessage}
-            </p>
-          ) : null}
+            ))}
         </div>
-        {query && latestOutcome?.status === "error" && (
+        {query && (
+          <p className="mt-1 text-sm wrap-anywhere whitespace-pre-wrap">
+            {query.direction === "falam-to-english"
+              ? "Falam–English"
+              : "English–Falam"}{" "}
+            for “{query.text}”
+          </p>
+        )}
+        {query && failure && (
           <button
-            className="mt-3 min-h-11 cursor-pointer rounded-control border border-accent px-4 text-sm font-semibold hover:bg-surface"
+            className="mt-3 min-h-11 cursor-pointer rounded-control border border-accent bg-accent px-4 text-sm font-semibold text-canvas underline-offset-4 hover:underline"
             type="button"
-            onClick={() => {
-              resultsHeading.current?.focus();
+            onClick={(event) => {
+              if (document.activeElement === event.currentTarget) {
+                resultsHeading.current?.focus();
+              }
               setSubmitted({ query: { ...query }, search: locationSearch });
             }}
           >
-            Retry
+            Try again
           </button>
         )}
-        {latestOutcome?.status === "ready" &&
-          latestOutcome.results.length > 0 && (
-            <SearchResults
-              dictionary={latestOutcome.dictionary}
-              results={latestOutcome.results}
-            />
-          )}
+        {service && results && results.length > 0 && (
+          <SearchResults dictionary={service} results={results} />
+        )}
       </div>
     </section>
   );

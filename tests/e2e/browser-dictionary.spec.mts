@@ -256,27 +256,32 @@ test("reports network, HTTP, JSON, and snapshot shape failures separately", asyn
     name: string;
     respond: (route: Route) => Promise<void>;
     error: string;
+    kind: string;
   }[] = [
     {
       name: "network failure",
       respond: (route) => route.abort("failed"),
       error: "Could not reach dictionary snapshot",
+      kind: "network",
     },
     {
       name: "unsuccessful HTTP response",
       respond: (route) => route.fulfill({ status: 503 }),
       error: "Could not load dictionary snapshot (503)",
+      kind: "http",
     },
     {
       name: "malformed JSON",
       respond: (route) =>
         route.fulfill({ contentType: "application/json", body: "{" }),
       error: "Dictionary snapshot is not valid JSON",
+      kind: "json",
     },
     {
       name: "unexpected snapshot envelope",
       respond: (route) => route.fulfill({ json: { entries: {} } }),
       error: "Unexpected dictionary snapshot structure",
+      kind: "snapshot",
     },
     {
       name: "incorrect entry count",
@@ -285,6 +290,7 @@ test("reports network, HTTP, JSON, and snapshot shape failures separately", asyn
           json: { entries: [], metadata: { ...metadata, entryCount: 1 } },
         }),
       error: "Unexpected dictionary snapshot structure",
+      kind: "snapshot",
     },
     {
       name: "missing search keys",
@@ -295,30 +301,72 @@ test("reports network, HTTP, JSON, and snapshot shape failures separately", asyn
               {
                 id: "test-entry",
                 headword: placeholder,
-                senses: [{ id: "test-sense" }],
+                language: "cfm",
+                senses: [
+                  {
+                    id: "test-sense",
+                    definition: placeholder,
+                    partOfSpeech: "noun",
+                  },
+                ],
               },
             ],
             metadata: { ...metadata, entryCount: 1 },
           },
         }),
       error: "Unexpected dictionary snapshot structure",
+      kind: "snapshot",
+    },
+    {
+      name: "invalid bilingual example content",
+      respond: (route) => {
+        const entry = fixtureEntry(
+          "test-example",
+          placeholder,
+          [],
+          [[placeholder]],
+        );
+        const senses = [
+          { ...entry.senses[0], examples: [{ falam: placeholder }] },
+        ];
+        return route.fulfill({
+          json: {
+            entries: [{ ...entry, senses }],
+            metadata: { ...metadata, entryCount: 1 },
+          },
+        });
+      },
+      error: "Unexpected dictionary snapshot structure",
+      kind: "snapshot",
     },
   ];
 
-  for (const { name, respond, error } of scenarios) {
+  for (const { name, respond, error, kind } of scenarios) {
     await test.step(name, async () => {
       await page.route(snapshotUrl, respond);
       try {
-        const message = await page.evaluate(async (url) => {
-          const { loadBrowserDictionary } = await import(url);
+        const result = await page.evaluate(async (url) => {
+          const {
+            DictionaryLoadError,
+            loadBrowserDictionary,
+          }: typeof import("../../src/features/dictionary/browser-dictionary") =
+            await import(url);
           try {
             await loadBrowserDictionary();
             return null;
           } catch (failure) {
-            return failure instanceof Error ? failure.message : String(failure);
+            return {
+              kind:
+                failure instanceof DictionaryLoadError ? failure.kind : null,
+              message:
+                failure instanceof Error ? failure.message : String(failure),
+            };
           }
         }, moduleUrl);
-        expect(message).toBe(`${error}: /openfalam/dictionary.json`);
+        expect(result).toEqual({
+          kind,
+          message: `${error}: /openfalam/dictionary.json`,
+        });
       } finally {
         await page.unroute(snapshotUrl, respond);
       }

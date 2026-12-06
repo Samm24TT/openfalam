@@ -34,11 +34,9 @@ test("renders ranked entries and resolves senses in both directions with one sna
   const dictionary = page.getByRole("region", { name: "Dictionary search" });
   const form = dictionary.getByRole("search", { name: "Dictionary" });
   const status = dictionary.getByRole("status");
-  const headwords = dictionary.getByRole("heading", { level: 3 });
+  const headwords = dictionary.getByRole("article").getByRole("heading");
 
-  await expect(status).toHaveText(
-    "The dictionary has no verified entries yet.",
-  );
+  await expect(status).toBeEmpty();
   await form.getByRole("searchbox").fill(query);
   expect(requests).toBe(0);
   await form.getByRole("searchbox").press("Enter");
@@ -94,11 +92,11 @@ test("renders ranked entries and resolves senses in both directions with one sna
 
   await form.getByRole("radio", { name: "English → Falam" }).check();
   await form.getByRole("searchbox").fill("[TEST DRAFT]");
-  await expect(status).toContainText("Falam–English for");
+  await expect(dictionary.getByText(/Falam–English for/)).toBeVisible();
   await expect(headwords).toHaveText(expectedHeadwords);
   expect(new URL(page.url()).searchParams.get("q")).toBe(query);
   await submit(form, query);
-  await expect(status).toContainText("English–Falam for");
+  await expect(dictionary.getByText(/English–Falam for/)).toBeVisible();
   await expect(headwords).toHaveText(expectedHeadwords);
   await expect(homographs.first().locator("ol > li > p[lang=en]")).toHaveText([
     entries[3].senses[0].definition,
@@ -109,7 +107,10 @@ test("renders ranked entries and resolves senses in both directions with one sna
   ).toHaveCount(0);
 
   await submit(form, "[TEST NO MATCH]");
-  await expect(status).toContainText("No matching entries.");
+  await expect(status).toContainText("No matching entries");
+  await expect(status).toContainText(
+    "Check your spelling, try a shorter query",
+  );
   await expect(headwords).toHaveCount(0);
   await form.getByRole("radio", { name: "Falam → English" }).check();
   await submit(form, "[TEST VARIANT]");
@@ -223,19 +224,31 @@ test("shares a pending load and completes only the latest submitted query", asyn
     const requested = page.waitForRequest(snapshotPath);
     await submit(form, query);
     await requested;
-    await expect(status).toContainText("Loading the dictionary…");
+    await expect(status).toHaveText("Loading dictionary…");
+    const statusRegion = await status.elementHandle();
+    await expect(status).toHaveAttribute("aria-atomic", "true");
 
     await form.getByRole("radio", { name: "English → Falam" }).check();
     await submit(form, "[TEST UNRELATED]");
     await form.getByRole("searchbox").fill("[TEST DRAFT]");
-    await expect(status).toContainText("English–Falam for “[TEST UNRELATED]”");
+    await expect(
+      dictionary.getByText("English–Falam for “[TEST UNRELATED]”"),
+    ).toBeVisible();
+    await expect(status).toHaveText("Loading dictionary…");
     await expect(dictionary.getByRole("list")).toHaveCount(0);
+    release.resolve();
+    await expect(status).toHaveText("1 entry found.");
+    expect(await statusRegion.evaluate((element) => element.isConnected)).toBe(
+      true,
+    );
   } finally {
     release.resolve();
   }
 
   await expect(status).toContainText("1 entry found.");
-  await expect(status).toContainText("English–Falam for “[TEST UNRELATED]”");
+  await expect(
+    dictionary.getByText("English–Falam for “[TEST UNRELATED]”"),
+  ).toBeVisible();
   await expect(dictionary.getByRole("heading", { level: 3 })).toHaveText([
     heading,
   ]);
@@ -265,26 +278,141 @@ test("distinguishes network and snapshot failures and retries the submitted quer
   const dictionary = page.getByRole("region", { name: "Dictionary search" });
   const form = dictionary.getByRole("search", { name: "Dictionary" });
   const status = dictionary.getByRole("status");
-
-  await submit(form, "[TEST VARIANT]");
+  const messages = [
+    ["Unable to load the dictionary", "Check your internet connection"],
+    [
+      "Dictionary temporarily unavailable",
+      "The website could not provide the dictionary",
+    ],
+    [
+      "Dictionary temporarily unavailable",
+      "The dictionary data could not be read correctly",
+    ],
+    [
+      "Dictionary temporarily unavailable",
+      "The dictionary data could not be read correctly",
+    ],
+  ];
+  const input = form.getByRole("searchbox");
+  const english = form.getByRole("radio", { name: "English → Falam" });
+  const falam = form.getByRole("radio", { name: "Falam → English" });
+  await english.check();
+  await submit(form, "[TEST UNRELATED]");
+  await falam.check();
+  await input.fill("[TEST DRAFT]");
   for (let failed = 1; failed < responses.length; failed++) {
     await expect.poll(() => attempts).toBe(failed);
-    await expect(status).toContainText("The dictionary could not load.");
+    const [title, detail] = messages[failed - 1];
+    await expect(status.getByRole("heading", { name: title })).toBeVisible();
+    await expect(status).toContainText(detail);
+    await expect(status).not.toContainText("snapshot");
     await expect(dictionary.getByRole("list")).toHaveCount(0);
-    const retry = dictionary.getByRole("button", { name: "Retry" });
-    await form.getByRole("searchbox").fill("[TEST DRAFT]");
-    await retry.press("Enter");
+    const retry = dictionary.getByRole("button", { name: "Try again" });
+    if (failed === 1) {
+      await form.getByRole("button", { name: "Search", exact: true }).focus();
+    }
+    await page.keyboard.press("Tab");
+    await expect(retry).toBeFocused();
+    await expect(retry).toHaveCSS("outline-style", "solid");
+    const target = await retry.boundingBox();
+    expect(target!.width).toBeGreaterThanOrEqual(44);
+    expect(target!.height).toBeGreaterThanOrEqual(44);
+    await page.keyboard.press("Enter");
     await expect(
       dictionary.getByRole("heading", { name: "Search results" }),
     ).toBeFocused();
   }
   await expect(status).toContainText("1 entry found.");
-  await expect(status).toContainText("Falam–English for “[TEST VARIANT]”");
-  await expect(dictionary.getByRole("heading", { level: 3 })).toHaveText([
-    heading,
-  ]);
-  await expect(form.getByRole("searchbox")).toHaveValue("[TEST DRAFT]");
+  await expect(
+    dictionary.getByText("English–Falam for “[TEST UNRELATED]”"),
+  ).toBeVisible();
+  await expect(dictionary.getByRole("article").getByRole("heading")).toHaveText(
+    [heading],
+  );
+  await expect(
+    dictionary
+      .getByRole("article")
+      .getByRole("list", { name: "Meanings" })
+      .locator(":scope > li"),
+  ).toHaveAttribute("value", "2");
+  expect(new URL(page.url()).searchParams.get("direction")).toBe(
+    "english-to-falam",
+  );
+  await expect(input).toHaveValue("[TEST DRAFT]");
+  await expect(falam).toBeChecked();
   expect(attempts).toBe(responses.length);
+});
+
+test("a new submission during retry wins and shares the pending load", async ({
+  page,
+}) => {
+  const release = Promise.withResolvers<void>();
+  let requests = 0;
+  await page.route(snapshotPath, async (route) => {
+    if (++requests === 1) return route.abort("failed");
+    await release.promise;
+    await route.fulfill({ json: snapshot });
+  });
+  await page.goto("./");
+  const form = page.getByRole("search", { name: "Dictionary" });
+  const status = page.getByRole("status");
+  const dictionary = page.getByRole("region", { name: "Dictionary search" });
+
+  try {
+    await submit(form, "[TEST VARIANT]");
+    const retry = dictionary.getByRole("button", { name: "Try again" });
+    await retry.click();
+    await expect(status).toHaveText("Loading dictionary…");
+    await expect(
+      dictionary.getByText("Falam–English for “[TEST VARIANT]”"),
+    ).toBeVisible();
+    await form.getByRole("radio", { name: "English → Falam" }).check();
+    await submit(form, query);
+    await expect(status).toHaveText("Loading dictionary…");
+    await expect(retry).toHaveCount(0);
+  } finally {
+    release.resolve();
+  }
+
+  await expect(status).toHaveText("5 entries found.");
+  await expect(dictionary.getByText(/English–Falam for/)).toBeVisible();
+  await expect(dictionary.getByRole("article").getByRole("heading")).toHaveText(
+    expectedHeadwords,
+  );
+  expect(requests).toBe(2);
+});
+
+test("wraps a long submitted query as plain text outside the live region", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.route(snapshotPath, (route) => route.fulfill({ json: snapshot }));
+  await page.goto("./");
+  const dictionary = page.getByRole("region", { name: "Dictionary search" });
+  const input = dictionary.getByRole("searchbox");
+  const longQuery = "<b>" + "TEST".repeat(60) + "</b>";
+  await input.fill(longQuery);
+  await input.press("Enter");
+  const status = dictionary.getByRole("status");
+  await expect(status).toHaveCount(1);
+  await expect(status).toContainText("No matching entries");
+  await expect(status).not.toContainText(longQuery);
+  const summary = dictionary.getByText(`Falam–English for “${longQuery}”`, {
+    exact: true,
+  });
+  await expect(summary).toBeVisible();
+  await expect(summary.locator("b")).toHaveCount(0);
+  expect(
+    await summary.evaluate((element) => {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      return range.getClientRects().length;
+    }),
+  ).toBeGreaterThan(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+  await expect(input).toBeFocused();
 });
 
 test("opens a submitted query directly on the exported search route", async ({
