@@ -89,27 +89,35 @@ including weaker matches. The strongest sense classification determines the
 entry's classification.
 
 The raw lookup functions remain available for key-level results. The unified
-function preserves the input data and index. Browser dataset integration and
-the search UI remain separate work.
+function preserves the input data and index.
 
 ## Browser integration
 
 Use `loadBrowserDictionary()` from
 `src/features/dictionary/browser-dictionary.ts` in a client component. It
 fetches the [validated public snapshot](DICTIONARY_DATASET.md#public-browser-snapshot)
-from the configured base path. Keep the returned object in component state
-or share it with the search view for as long as that snapshot is in use.
-Display a load error and allow retry if the fetch fails. M4 should call the
-loader on demand when opening the dictionary view.
+from the configured base path (`/openfalam/dictionary.json` in production).
+Call it on demand when opening the dictionary view. Keep the returned service
+in component state or share it with the search view for the lifetime of the
+loaded snapshot.
 
-Each load builds the search index and an entry-ID map once. Call
+The loader rejects on a network failure, a non-successful HTTP response,
+invalid JSON, or an unexpected snapshot shape. It checks the public envelope,
+metadata and entry count, and the fields the index and ID lookup consume.
+Full schema and dataset integrity validation run before export. A valid empty
+snapshot loads successfully and returns no search results.
+
+Each load builds the search index and an entry-ID map once. Pass the selected
+direction (`falam-to-english` or `english-to-falam`) and raw input as
 `dictionary.search({ direction, text })` for repeated queries. The results
-have the existing ranked shape. Use `dictionary.getEntry(entryId)` to display
+already have their display order. Use `dictionary.getEntry(entryId)` to display
 the original record, including all senses for Falam–English. For English–Falam,
 use `dictionary.getSense(entryId, senseId)` to resolve each matching sense.
 Unknown IDs return `undefined`. The service also exposes the original
 `entries` and `metadata`. Treat this snapshot as read-only and load a new
-one when changing datasets.
+one when changing datasets. The UI owns direction selection, query input,
+loading and retry, and the presentation of blank input, an empty dataset,
+unmatched queries, results, and load errors.
 
 `createDictionarySearch(snapshot)` supports a snapshot already in memory.
 The browser module uses native fetch and the existing in-memory search.
@@ -139,13 +147,19 @@ directions, as raw lookup / ranked lookup.
 
 Raw-versus-ranked timings show the approximate cost of grouping, tie-breaking,
 and constructing the ranked results. Timer resolution, warmup, and scheduling
-noise affect small measurements. The browser-targeted integration bundle
+noise affect small measurements. The M3-05 browser integration bundle
 was 3,044 bytes minified or 1,155 bytes gzipped, excluding the dataset and
 Next.js runtime. The current empty JSON snapshot was 180 bytes uncompressed.
 The homepage does not load the search module or snapshot.
 
-These numbers measure synthetic computation, with fetch, JSON parsing,
-rendering, and linguistic accuracy outside the measurement. The
+The M3-06 repeat measured an index construction p95 of 3.8 ms and a worst
+ranked-query p95 of 4.8 ms for 1,000 synthetic entries. The browser bundle
+with snapshot shape checks was 4,098 bytes minified and 1,462 bytes gzipped.
+
+These numbers measure synthetic index construction and query computation
+separately. Network download, JSON parsing, and future UI rendering are
+outside these measurements. The
 [approved requirements](REQUIREMENTS.md) set a search p95 target of 100 ms on
 the full MVP dataset. Repeat the measurement with the real verified dataset
 on a documented reference device before release. CI uses functional checks.
+See the [M3 acceptance review](M3_REVIEW.md) for test evidence and the M4 handoff.
