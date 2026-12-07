@@ -1,5 +1,32 @@
 import { expect, test } from "@playwright/test";
 
+test("keeps search controls inactive until the client can retain input", async ({
+  page,
+}) => {
+  const scripts = Promise.withResolvers<void>();
+  await page.route("**/_next/static/**/*.js", async (route) => {
+    await scripts.promise;
+    await route.continue();
+  });
+  try {
+    await page.goto("./", { waitUntil: "commit" });
+    await expect(page.getByRole("searchbox")).toBeDisabled();
+    await expect(page.getByRole("radio").first()).toBeDisabled();
+    await expect(
+      page.getByRole("button", { name: "Search", exact: true }),
+    ).toBeDisabled();
+  } finally {
+    scripts.resolve();
+  }
+  const input = page.getByRole("searchbox");
+  await expect(input).toBeEnabled();
+  await input.fill("Test query after hydration");
+  await input.press("Enter");
+  await expect(page.getByRole("status")).toContainText(
+    "No verified entries yet",
+  );
+});
+
 test("defaults to Falam and keeps the query when the direction changes", async ({
   page,
 }) => {

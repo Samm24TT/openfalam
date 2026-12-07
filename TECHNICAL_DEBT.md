@@ -7,3 +7,6 @@
   five-second timeout in a local run alongside Chromium verification. The
   isolated full suite and GitHub Actions Verify passed. If it recurs, inspect
   the command subprocess and local load before changing the timeout.
+- Collect actual screen-reader speech, physical-device and native Safari
+  evidence for the [accessibility audit](docs/ACCESSIBILITY_REVIEW.md) before
+  any conformance claim. Review any future axe incomplete findings manually.

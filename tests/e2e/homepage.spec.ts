@@ -70,6 +70,7 @@ test.describe("static shell navigation", () => {
       await link.focus();
       await page.keyboard.press("Enter");
       await expect(page).toHaveURL(new RegExp(path + "$"));
+      await expect(link).toHaveAttribute("aria-current", "page");
       await expect(
         page.getByRole("heading", { level: 1, name: heading }),
       ).toBeInViewport();

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { CurrentPageLink } from "./current-page-link";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -42,13 +43,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                   ["Contribute", "/contribute/"],
                 ].map(([label, href]) => (
                   <li key={href}>
-                    <Link
+                    <CurrentPageLink
                       className="inline-flex min-h-11 items-center text-sm font-semibold underline-offset-4 hover:underline"
                       href={href}
-                      prefetch={false}
                     >
                       {label}
-                    </Link>
+                    </CurrentPageLink>
                   </li>
                 ))}
                 <li>
@@ -72,13 +72,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <nav aria-label="Project resources">
               <ul className="flex flex-wrap gap-x-5">
                 <li>
-                  <Link
+                  <CurrentPageLink
                     className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4 hover:text-accent"
                     href="/about/"
-                    prefetch={false}
                   >
                     About
-                  </Link>
+                  </CurrentPageLink>
                 </li>
                 <li>
                   <a

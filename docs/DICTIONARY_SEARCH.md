@@ -154,7 +154,9 @@ the load outcome. A failed load clears the promise. **Try again** repeats the
 failed query and direction while preserving draft changes. A new submission
 can take over during retry without starting a second concurrent request.
 
-One persistent polite status region announces short updates. The query summary
+One persistent polite status region announces short updates. Completed searches
+include a language-tagged preview of the submitted query and its direction,
+so searches with the same count still update the region. The full query summary
 and entries stay outside it. Form submission leaves focus where the user put
 it. A focused retry button hands focus to the persistent results heading when
 it disappears.

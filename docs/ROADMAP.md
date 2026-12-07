@@ -82,8 +82,15 @@ The owner gave engineering and visual approval for M4-05, which refined
 through branch protection. Main CI, Pages deployment, and live homepage,
 search, and canonical snapshot checks passed.
 
-M4-06 adds dataset, About, and Contribute pages and prepares the
+The owner gave engineering and visual approval for M4-06, which added the
+dataset, About, and Contribute pages and prepared the
 [approved-artifact download link](DICTIONARY_DATASET.md#dataset-information-and-downloads).
-It is pending engineering and owner visual review. M4-07 should carry the
-new static routes and compatible homepage anchors into the navigation and
-accessibility review. Official dataset publication remains M7 work.
+[PR #26](https://github.com/Samm24TT/openfalam/pull/26) was squash-merged
+through branch protection. Main verification, Pages deployment, and live
+checks of all five routes and the canonical snapshot passed.
+
+M4-07 documents the [responsive and accessibility audit](ACCESSIBILITY_REVIEW.md)
+and adds the owner-approved axe checks to Chromium verification. Engineering
+and owner visual review are pending. The regression suite and remaining
+accessibility evidence inform the M4-08 handoff. Official dataset publication
+remains M7 work.

@@ -48,6 +48,9 @@ project footer. The `site-container` limits width to 72 rem with fluid
 20–48 px gutters. The masthead keeps Dictionary, Dataset, Contribute, and
 GitHub visible on phones and puts them beside the wordmark on wider screens.
 The temporary OF tile remains the project mark pending a logo decision.
+Links to the current page use bold text, a heavier underline, and
+`aria-current="page"`. The standalone search route has its own document
+title and shares the masthead with the homepage.
 
 The homepage and search route share a compact, centered navy hero. Use the
 approved introductory line, heading, and subtitle above the bilingual form.
@@ -85,6 +88,9 @@ minimum 44 px target. Keep the submitted query and entry list outside the
 live region. Let long queries wrap. The
 [search integration guide](DICTIONARY_SEARCH.md#search-form-and-results)
 describes the form and result responsibilities.
+Finished searches add a short spoken query preview to differentiate updates
+with the same count. The native search controls remain inactive until the
+client can retain input.
 
 The masthead links to the static dataset and contribution pages, and the
 footer links to About. Keep the homepage's original dataset and contribution
@@ -107,8 +113,9 @@ links to the existing issue forms and describes the owner's review process.
   behavior. Preserve access to navigation without JavaScript.
 - Compare views at 320 × 640, 375 × 812, 393 × 852, 768 × 1024,
   1024 × 768 and 1440 × 900. Include the empty dataset and intercepted
-  populated test states. Check 200% browser zoom, keyboard interaction,
-  wrapping, contrast and clipping. Keep review images in ignored Playwright
+  populated test states. Check native browser zoom at 200% and reflow at
+  400% when available, plus keyboard interaction, text spacing, wrapping,
+  contrast and clipping. Keep review images in ignored Playwright
   output. Entry and layout changes require owner visual approval before merge.
 - Use text and semantics to signal status. Keep the form available during
   loading and preserve the submitted query and direction during retry.
@@ -118,3 +125,6 @@ Review the production export under `/openfalam/` when changing the shell.
 System fonts and the static shell keep this foundation lightweight. Final
 release verification still includes browser measurements against the 100 ms
 p95 search target using the verified MVP dataset.
+
+See the [M4-07 audit matrix](ACCESSIBILITY_REVIEW.md) for measured results
+and browser and assistive-technology limits.

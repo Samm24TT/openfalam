@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, useSyncExternalStore } from "react";
 import type { SearchDirection, SearchQuery } from "./search-index";
 
 const directions = [
@@ -11,7 +11,17 @@ type SearchFormProps = {
   initialQuery?: SearchQuery;
 };
 
+function subscribeToHydration() {
+  return () => {};
+}
+
 export function SearchForm({ onSearch, initialQuery }: SearchFormProps) {
+  // A prerendered input can accept keystrokes before React can retain its draft.
+  const ready = useSyncExternalStore(
+    subscribeToHydration,
+    () => true,
+    () => false,
+  );
   const [draftDirection, setDirection] = useState<SearchDirection>();
   const [draftText, setText] = useState<string>();
   const direction =
@@ -33,7 +43,7 @@ export function SearchForm({ onSearch, initialQuery }: SearchFormProps) {
         if (hasQuery) onSearch({ direction, text });
       }}
     >
-      <fieldset className="min-w-0">
+      <fieldset className="min-w-0" disabled={!ready}>
         <legend className="sr-only">Search direction</legend>
         <div className="mx-auto grid max-w-sm grid-cols-2 gap-1 rounded-md bg-surface p-1 text-ink">
           {directions.map(({ value, label }) => (
@@ -69,6 +79,7 @@ export function SearchForm({ onSearch, initialQuery }: SearchFormProps) {
               }
               type="search"
               name="q"
+              disabled={!ready}
               placeholder={`Enter ${queryPrompt}`}
               autoComplete="off"
               autoCapitalize="none"
@@ -94,7 +105,7 @@ export function SearchForm({ onSearch, initialQuery }: SearchFormProps) {
           <button
             className="min-h-12 cursor-pointer rounded-control border border-surface bg-accent px-6 text-base font-semibold text-canvas underline-offset-4 focus-visible:outline-surface enabled:hover:border-canvas enabled:hover:underline enabled:active:bg-canvas enabled:active:text-ink disabled:cursor-default disabled:border-dashed disabled:bg-accent/55 disabled:text-surface sm:min-w-28"
             type="submit"
-            disabled={!hasQuery}
+            disabled={!ready || !hasQuery}
           >
             Search
           </button>

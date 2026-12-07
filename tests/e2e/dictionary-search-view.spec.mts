@@ -237,7 +237,9 @@ test("shares a pending load and completes only the latest submitted query", asyn
     await expect(status).toHaveText("Loading dictionary…");
     await expect(dictionary.getByRole("list")).toHaveCount(0);
     release.resolve();
-    await expect(status).toHaveText("1 entry found.");
+    await expect(
+      status.getByText("1 entry found.", { exact: true }),
+    ).toBeVisible();
     expect(await statusRegion.evaluate((element) => element.isConnected)).toBe(
       true,
     );
@@ -374,7 +376,9 @@ test("a new submission during retry wins and shares the pending load", async ({
     release.resolve();
   }
 
-  await expect(status).toHaveText("5 entries found.");
+  await expect(
+    status.getByText("5 entries found.", { exact: true }),
+  ).toBeVisible();
   await expect(dictionary.getByText(/English–Falam for/)).toBeVisible();
   await expect(dictionary.getByRole("article").getByRole("heading")).toHaveText(
     expectedHeadwords,
@@ -382,7 +386,33 @@ test("a new submission during retry wins and shares the pending load", async ({
   expect(requests).toBe(2);
 });
 
-test("wraps a long submitted query as plain text outside the live region", async ({
+test("announces a different submitted query even when the result count is unchanged", async ({
+  page,
+}) => {
+  await page.route(snapshotPath, (route) => route.fulfill({ json: snapshot }));
+  await page.goto("./search/");
+  const form = page.getByRole("search", { name: "Dictionary" });
+  const status = page.getByRole("status");
+
+  await submit(form, "[TEST VARIANT]");
+  await expect(status).toHaveText(
+    "1 entry found. Falam to English for “[TEST VARIANT]”.",
+  );
+  await expect(status.locator("[lang=cfm]")).toHaveText("[TEST VARIANT]");
+
+  await form.getByRole("radio", { name: "English → Falam" }).check();
+  await form.getByRole("searchbox").fill("[TEST UNRELATED]");
+  await expect(status).toContainText("[TEST VARIANT]");
+  await form.getByRole("searchbox").press("Enter");
+  await expect(status).toHaveText(
+    "1 entry found. English to Falam for “[TEST UNRELATED]”.",
+  );
+  await expect(status.locator("[lang=en]")).toHaveText("[TEST UNRELATED]");
+  await expect(status.getByRole("article")).toHaveCount(0);
+  await expect(form.getByRole("searchbox")).toBeFocused();
+});
+
+test("wraps the full submitted query and announces only a short preview", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 640 });
@@ -397,6 +427,9 @@ test("wraps a long submitted query as plain text outside the live region", async
   await expect(status).toHaveCount(1);
   await expect(status).toContainText("No matching entries");
   await expect(status).not.toContainText(longQuery);
+  await expect(status.locator("[lang=cfm]")).toHaveText(
+    longQuery.slice(0, 40) + "…",
+  );
   const summary = dictionary.getByText(`Falam–English for “${longQuery}”`, {
     exact: true,
   });
