@@ -90,6 +90,7 @@ through branch protection. Main verification, Pages deployment, and live
 checks of all five routes and the canonical snapshot passed.
 
 M4-07 documents the [responsive and accessibility audit](ACCESSIBILITY_REVIEW.md)
-and is pending engineering and owner visual review. Use its regression tests
-and remaining evidence gaps for the M4-08 handoff. Official dataset publication
+and adds the owner-approved axe checks to Chromium verification. Engineering
+and owner visual review are pending. The regression suite and remaining
+accessibility evidence inform the M4-08 handoff. Official dataset publication
 remains M7 work.

@@ -96,9 +96,10 @@ outside this audit.
 
 The opt-in browser suite exercises the responsive layout, navigation,
 dictionary states and bilingual examples, no-JavaScript release download,
-and URL restoration on the pinned Firefox and WebKit engines. Chromium
-passed 24 tests, and Firefox and WebKit passed 18 each. Chromium remains
-the default CI engine. The initial concurrent local run exposed
+and URL restoration on the pinned Firefox and WebKit engines. The
+functional suite passed 24 tests in Chromium and 18 each in Firefox and
+WebKit. Chromium also runs the axe regression checks below in CI. The
+initial concurrent local run exposed
 runner timing and WebKit link-focus differences. The compatibility suite
 uses a single worker locally and explicit WebKit link focus for the
 affected keyboard checks.
@@ -120,32 +121,55 @@ of JavaScript and 19,873 bytes of CSS. Cold load events ranged from
 2.88 to 3.03 seconds across the five throttled routes. Resource Timing
 reported about 489–503 kB transferred for subresources per route.
 
-## Optional axe integration
+## Automated axe regression checks
 
-Proposed exact development pin `@axe-core/playwright@4.14.1`. The
-[Deque registry package](https://www.npmjs.com/package/@axe-core/playwright/v/4.14.1)
-and [wrapper source](https://github.com/dequelabs/axe-core-npm/tree/722c21c130c574ad0aa52b27dc8eef12f03c89cd/packages/playwright)
-declare MPL-2.0, Node ≥22.12, `playwright-core` ≥1.0.0, and
-`axe-core` ~4.14.1. The shipped engine is also MPL-2.0. Preserve
-the license and applicable notices if redistributing dependencies.
-The selected versions were stable and published on November 24 and
-November 16, 2026 respectively. Registry metadata carries SLSA
-provenance attestations for both. The [GitHub Advisory Database](https://github.com/advisories)
-returned no matches for these exact versions on the review date.
-Both releases exceed pnpm's documented default age floor of 24 hours.
-Evaluating the package metadata does not validate the candidate lockfile
-against pnpm's trust policy.
+The owner approved the exact development pin `@axe-core/playwright@4.14.1`.
+The [Deque registry package](https://registry.npmjs.org/@axe-core%2fplaywright/4.14.1)
+matches the [pinned wrapper source](https://github.com/dequelabs/axe-core-npm/tree/722c21c130c574ad0aa52b27dc8eef12f03c89cd/packages/playwright).
+The lockfile reuses `axe-core@4.14.1` and the existing
+`playwright-core@1.65.1` peer. Node 22.23.4 meets the wrapper's Node 22.12
+minimum. The wrapper and engine ship MPL-2.0 license files. The engine also
+ships third-party notices. Preserve those files and comply with MPL-2.0
+if redistributing covered code. The existing Playwright peer is Apache-2.0
+and ships its license and notices.
 
-The published manifests declare no consumer preinstall, install, or
-postinstall hooks. The wrapper's source `prepare` builds the wrapper
-and downloads browsers for source development. The registry build already
-ships the compiled integration, which runs in the local Playwright browser
-without a paid service. It would add maintainable regression coverage for
-rule-based checks, with one direct dev dependency and its engine and peer
-resolution to track. Owner approval is pending. If approved, use the registry
-build, keep pnpm's release-age and trust policies, verify the resolved
-Playwright peer and frozen lockfile, and keep manual and assistive testing
-in the workflow. [pnpm supply-chain controls](https://pnpm.io/supply-chain-security)
+The stable wrapper and engine were published on November 24 and 16, 2026,
+respectively. The SLSA provenance records identify their Deque source
+repositories, and both attested tarball digests match the lockfile.
+The wrapper ships compiled code. Its source checkout's `prepare` script
+builds the wrapper and downloads browsers. Neither published manifest has
+consumer install hooks. pnpm 12.25.1 accepted the install and frozen lockfile
+under the existing release-age, trust and build policies. Peer checks passed.
+The pnpm audit and version-specific GitHub advisory checks found no known
+vulnerabilities in the resolved versions on the review date.
+[GitHub Advisory Database](https://github.com/advisories) ·
+[pnpm supply-chain controls](https://pnpm.io/supply-chain-security)
+
+The 12 Chromium tests run 13 whole-page scans through the existing
+`Verify` job. They cover the five routes, both populated search directions,
+loading, the canonical empty dataset, no matches, a failed request with
+the Retry control focused, successful recovery, and the isolated mobile
+download preview. Search scans wait for the asserted state. The release
+preview keeps the static fixture content in place while the local axe
+engine runs. The existing browser test still checks native download with
+JavaScript disabled. Firefox and WebKit keep their existing smoke tests.
+
+The installed engine has rules for `wcag2a`, `wcag2aa`, `wcag21a`,
+`wcag21aa`, and `wcag22aa`. It has no rules tagged `wcag22a`.
+All 13 scans recorded zero violations and zero incomplete findings.
+No exclusions, rule exceptions, or application changes were needed.
+Review any future incomplete findings manually. Automated scans cover
+only the rules and rendered states they can evaluate. Spoken feedback,
+keyboard and focus behavior, zoom, contrast in interactive states, and
+physical-device and native Safari checks still need human review.
+[Deque axe 4.14 rules](https://dequeuniversity.com/rules/axe/4.14) ·
+[Test instructions](../tests/README.md#automated-accessibility-checks)
+
+The scanner runs inside the test browser using the local dependency.
+Scan results stay under the ignored `test-results/` directory and are
+available in the existing CI failure artifact. The static export omits
+the scanner, tests, and fixtures. The canonical snapshot still matches
+the 180-byte baseline.
 
 ## Handoff
 

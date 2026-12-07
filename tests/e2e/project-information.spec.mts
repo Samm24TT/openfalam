@@ -1,12 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import entries from "../../data/entries.json" with { type: "json" };
 import metadata from "../../data/metadata.json" with { type: "json" };
-import { DatasetDownload } from "../../src/features/project/dataset-download";
-import { startDatasetReleasePreview } from "../helpers/dataset-release-preview.mjs";
-import fixtureEntries from "./fixtures/search-entries.json" with { type: "json" };
+import { previewReleasedDataset } from "./fixtures/released-dataset.mts";
 
 const repository = "https://github.com/Samm24TT/openfalam";
 const files = repository + "/blob/main/";
@@ -139,33 +135,14 @@ test.describe("isolated released dataset", () => {
     browserName,
   }) => {
     if (!baseURL) throw new Error("The static export test requires a base URL");
-    // This explicitly non-linguistic release exists only on the test server.
-    const version = "0.1.0-test." + "fixture".repeat(15);
-    const artifactPath = "/test-only-approved-dataset.json";
-    const artifact =
-      JSON.stringify({
-        entries: fixtureEntries,
-        metadata: { ...metadata, version, entryCount: fixtureEntries.length },
-      }) + "\n";
-    const basePath = new URL(baseURL).pathname.replace(/\/$/, "");
-    const releasedMarkup = renderToStaticMarkup(
-      createElement(DatasetDownload, {
-        release: { artifactPath, version },
-        basePath,
-      }),
-    );
-    const preview = await startDatasetReleasePreview(baseURL, {
-      artifactPath,
-      artifact,
-      releasedMarkup,
-    });
+    const preview = await previewReleasedDataset(baseURL);
     try {
       expect((await page.goto(preview.url))?.status()).toBe(200);
       const region = page.getByRole("region", { name: "Download" });
-      await expect(region).toContainText(version);
+      await expect(region).toContainText(preview.version);
       await expect(region).not.toContainText("First release pending");
       const link = region.getByRole("link", { name: "Download dataset JSON" });
-      await expect(link).toHaveAttribute("href", basePath + artifactPath);
+      await expect(link).toHaveAttribute("href", preview.downloadPath);
       expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
@@ -183,9 +160,11 @@ test.describe("isolated released dataset", () => {
         page.keyboard.press("Enter"),
       ]);
       expect(download.suggestedFilename()).toBe(
-        "openfalam-dataset-" + version + ".json",
+        `openfalam-dataset-${preview.version}.json`,
       );
-      expect(await readFile(await download.path(), "utf8")).toBe(artifact);
+      expect(await readFile(await download.path(), "utf8")).toBe(
+        preview.artifact,
+      );
     } finally {
       await preview.close();
     }
