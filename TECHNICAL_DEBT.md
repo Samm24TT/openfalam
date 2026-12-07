@@ -2,15 +2,15 @@
 
 ## M4 acceptance
 
-The [M4 review](docs/M4_REVIEW.md) records the acceptance evidence.
-Engineering review, owner final acceptance, protected merge, and
-post-merge deployment checks are the remaining closure steps.
+The [M4 review](docs/M4_REVIEW.md) records complete acceptance, protected
+merge, main Verify, and post-merge deployment checks for all nine tasks.
+The release and accessibility evidence gaps below remain open.
 
 ## M5 prerequisites and batch review
 
-- Establish the owner-led batch and provenance review before publishing
-  entries. Compare each batch with earlier snapshots to verify historical
-  identifier preservation and permanent retirement. Current-snapshot
+- Use the [owner-led workflow](docs/LINGUISTIC_WORKFLOW.md) for each
+  approved batch. Compare each batch with earlier snapshots to verify
+  historical identifier preservation and permanent retirement. Current-snapshot
   validation checks uniqueness and active/retired conflicts. See the
   [integrity limits](docs/DICTIONARY_VALIDATION.md#validate-the-canonical-dataset).
 - Check both GitHub contribution forms in an authenticated browser before
@@ -29,6 +29,11 @@ post-merge deployment checks are the remaining closure steps.
   five-second timeout in a local run alongside Chromium verification. The
   isolated full suite and GitHub Actions Verify passed. If it recurs, inspect
   the command subprocess and local load before changing the timeout.
+- Two local M5-01 WebKit runs hit the 30-second test budget, in empty-dataset
+  submission and failure recovery respectively. The traces show elapsed time
+  in preceding input and assertion steps. All 18 tests passed with a
+  90-second CLI deadline for the final local run. Retained traces can help
+  diagnose recurrence.
 
 ## M7 release gates
 

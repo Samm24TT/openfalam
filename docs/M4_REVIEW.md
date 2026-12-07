@@ -6,10 +6,11 @@ The [design system](DESIGN_SYSTEM.md) specifies the centered navy search
 hero, segmented direction control, community sections, shared site shell,
 system typography, and palette `#F9F7F7`, `#DBE2EF`, `#3F72AF`, and `#112D4E`.
 
-M4-08 has local engineering acceptance evidence and awaits engineering
-review and owner final acceptance. Formal M4 closure requires the protected
-merge of M4-08, successful `main` Verify and Pages deployment, and a live
-smoke check. M5 remains pending separate owner authorization.
+M4 is closed and all nine tasks are complete. The owner granted final
+acceptance, including visual approval. [PR #28](https://github.com/Samm24TT/openfalam/pull/28)
+was squash-merged through protected main as
+`5687da8fb685754aedb0b16f5c0ec16100f99af2`. The post-merge checks
+below verify the exact deployment.
 
 ## Acceptance matrix
 
@@ -23,7 +24,7 @@ smoke check. M5 remains pending separate owner authorization.
 | M4-05  | Tests exercise the initial, loading, success, empty-dataset, no-match, network, HTTP, malformed JSON and invalid-shape states. Retry recovers the submitted query and restores meaningful focus. The live region presents status and differentiates same-count submissions. Actual speech remains pending. [State tests](../tests/e2e/dictionary-search-view.spec.mts) · [PR #25](https://github.com/Samm24TT/openfalam/pull/25)          |
 | M4-06  | Dataset, About and Contribute serve metadata, release status, licenses, and owner-led contribution guidance. The isolated mobile preview returns exact fixture bytes and the versioned filename via native download. The public dataset page shows release pending. [Information tests](../tests/e2e/project-information.spec.mts) · [PR #26](https://github.com/Samm24TT/openfalam/pull/26)                                              |
 | M4-07  | Owner engineering and visual approval covers the responsive and keyboard review and exact axe dependency. The existing matrix records contrast, native zoom and reflow, and accessibility-tree evidence. Final local runs repeat the three browser suites and Chromium axe scans. [Accessibility review](ACCESSIBILITY_REVIEW.md) · [PR #27](https://github.com/Samm24TT/openfalam/pull/27)                                               |
-| M4-08  | This review records functional, visual, accessibility, export and content acceptance and the M5 handoff. Owner final acceptance and post-merge verification remain open.                                                                                                                                                                                                                                                                  |
+| M4-08  | This review records functional, visual, accessibility, export and content acceptance. The owner approved it, and protected merge, main Verify, deployment, and live checks passed. [PR #28](https://github.com/Samm24TT/openfalam/pull/28)                                                                                                                                                                                                |
 
 ## Routes and content
 
@@ -120,9 +121,15 @@ search requirement remains a release gate.
 [main run](https://github.com/Samm24TT/openfalam/actions/runs/47773884114)
 passed Verify and deployed to GitHub Pages. The live check opened all
 five routes at 393 CSS px, verified page titles and base-path styles and
-scripts, and fetched the canonical empty snapshot byte for byte. The
-M4-08 results above come from its review build. Record a fresh main run
-and live smoke check after the M4-08 merge to close M4.
+scripts, and fetched the canonical empty snapshot byte for byte.
+
+The local M4-08 results above come from the review branch. The post-merge
+[M4-08 main run](https://github.com/Samm24TT/openfalam/actions/runs/47844240202)
+passed Verify and GitHub Pages deployment. Chromium loaded all five live
+routes at 393 CSS px, checked titles, current-page cues and stylesheet and
+script responses under `/openfalam/`, and confirmed the official download
+was unavailable. Live search returned the empty-dataset message. The
+public snapshot matched the canonical 180 bytes with zero entries.
 
 ## Open items and M5 handoff
 
@@ -135,8 +142,9 @@ instructions. Named invocation was unavailable in this session.
 
 M5 targets **100–200 verified entries**. Start with a pilot batch of about
 10 entries to establish the review cadence, then use focused batches
-of about 10–20 according to the owner's capacity. Evaluate a project-local
-`openfalam-linguistic-data` skill after M5 begins.
+of about 10–20 according to the owner's capacity. The
+[M5-01 workflow](LINGUISTIC_WORKFLOW.md) and its repository-local skill
+support that handoff.
 
 1. **Owner prepares and verifies the batch.** Provide original standard
    written Falam headwords and verified variants. Preserve spelling,

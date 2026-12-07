@@ -7,18 +7,28 @@ owner authorization govern their use. Project-authored skills use the
 [project documentation license](LICENSE). The vendored skill below retains
 its separate upstream license.
 
-| Skill                                                                            | Use it for                                                                            |
-| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| [`$openfalam-development`](../.agents/skills/openfalam-development/SKILL.md)     | Application and search implementation within the static export and browser contracts. |
-| [`$openfalam-quality`](../.agents/skills/openfalam-quality/SKILL.md)             | Local and CI verification, test evidence, and diagnosis of failures.                  |
-| [`$openfalam-git-workflow`](../.agents/skills/openfalam-git-workflow/SKILL.md)   | Authorized PR, merge, protected branch, and deployment operations.                    |
-| [`$openfalam-design-system`](../.agents/skills/openfalam-design-system/SKILL.md) | Direction D component design, responsive layout, and visual review.                   |
+| Skill                                                                                | Use it for                                                                            |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| [`$openfalam-development`](../.agents/skills/openfalam-development/SKILL.md)         | Application and search implementation within the static export and browser contracts. |
+| [`$openfalam-quality`](../.agents/skills/openfalam-quality/SKILL.md)                 | Local and CI verification, test evidence, and diagnosis of failures.                  |
+| [`$openfalam-git-workflow`](../.agents/skills/openfalam-git-workflow/SKILL.md)       | Authorized PR, merge, protected branch, and deployment operations.                    |
+| [`$openfalam-design-system`](../.agents/skills/openfalam-design-system/SKILL.md)     | Direction D component design, responsive layout, and visual review.                   |
+| [`$openfalam-linguistic-data`](../.agents/skills/openfalam-linguistic-data/SKILL.md) | Prepare or review owner-supplied dictionary records using the linguistic workflow.    |
 
 During pre-M4 preparation, Codex CLI `0.173.0-alpha.4.1` returned the initial three skills as
 enabled with repository scope in its local `skills/list` response. The check
 exercised discovery and metadata parsing. It did not start a model session
 to test automatic selection. Each skill has one Markdown file and uses
 existing project commands and documentation. [Codex skills documentation](https://developers.openai.com/codex/skills/)
+
+M5-01 adds one project-authored text skill. It points to the
+[linguistic workflow](LINGUISTIC_WORKFLOW.md) and shared
+[entry template](LINGUISTIC_ENTRY_TEMPLATE.md). The owner supplies or
+verifies the exact linguistic content and authorizes publication.
+Codex CLI `0.174.0-alpha.17` listed the new skill as enabled at repository
+scope through the local app server. The M5-01 check exercised discovery
+and reviewed the instructions directly. Named model invocation remains
+unverified.
 
 ## Installed third-party skill
 
@@ -59,5 +69,5 @@ subject to the project rules and the owner's authorization.
 None of these candidates requires a mandatory paid service. Project review can
 use the pinned upstream material directly as a reference. Before importing an
 external skill, confirm its complete redistribution terms and review any
-executable commands or permission implications with the owner. Linguistic-data
-and release skills belong to later work.
+executable commands or permission implications with the owner. A release
+skill belongs to later work.

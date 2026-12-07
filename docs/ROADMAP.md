@@ -96,11 +96,26 @@ was squash-merged through branch protection. Main Verify and Pages
 deployment passed, and live checks verified all five routes, assets, and
 the canonical snapshot.
 
-The [M4-08 acceptance review](M4_REVIEW.md) records the completed UI
-capabilities, final test evidence, and M5 content handoff. M4 formal
-closure requires engineering review, owner final acceptance, protected
-merge, and post-merge deployment verification. The canonical dataset
-remains empty. M5 awaits authorization to prepare 100–200 owner-verified
-entries with the approved linguistic and provenance process. The
-[release gates](../TECHNICAL_DEBT.md#m7-release-gates) include the official
+M4 is closed. All nine tasks are complete. The owner approved final
+acceptance, and [PR #28](https://github.com/Samm24TT/openfalam/pull/28)
+was squash-merged through protected main. Main Verify and Pages deployment
+passed, and Chromium verified all five live routes and the unchanged empty
+snapshot. See the [M4 acceptance review](M4_REVIEW.md).
+
+## M5 approved roadmap
+
+| Task | Owner-approved scope |
+| --- | --- |
+| M5-01 | Establish the repeatable linguistic workflow and repository-local agent skill. |
+| M5-02 | Prepare the first 10 verified pilot entries from original owner-supplied content. |
+| M5-03 | Review pilot quality, real entry presentation and preparation workflow. |
+| M5-04 | Expand to 50 verified entries in owner-approved batches. |
+| M5-05 | Reach 100 verified entries, the MVP minimum. |
+| M5-06 | Expand toward 200 entries as practical while preserving linguistic quality. |
+| M5-07 | Verify the final dataset, provenance, stable identifiers and approvals. Close M5 after review. |
+
+M5-01 prepares the [linguistic workflow](LINGUISTIC_WORKFLOW.md) and
+skill for owner review. The canonical dataset remains empty and the pilot
+awaits M5-01 approval and separate authorization. The
+[release gates](../TECHNICAL_DEBT.md#m7-release-gates) include official
 dataset publication and the real-dataset search benchmark.
