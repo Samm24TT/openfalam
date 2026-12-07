@@ -173,8 +173,12 @@ the 180-byte baseline.
 
 ## Handoff
 
-Engineering review and owner visual approval are required for M4-07.
-M4-08 can use this matrix and the existing test suites as its starting
-point. The [technical debt register](../TECHNICAL_DEBT.md) tracks the
-remaining accessibility evidence. Official dataset release and the
-real-dataset performance gate remain follow-up work.
+The owner gave engineering and visual approval for M4-07, including the
+axe integration at `30c9dd73bf3a24ca5884ca20e26c4822cba5991a`.
+[PR #27](https://github.com/Samm24TT/openfalam/pull/27) was squash-merged
+through branch protection as `9186a21`. The
+[main run](https://github.com/Samm24TT/openfalam/actions/runs/47773884114)
+passed Verify and deployed successfully. The [M4-08 review](M4_REVIEW.md)
+uses this matrix and records the final UI acceptance checks. The
+[technical debt register](../TECHNICAL_DEBT.md) tracks remaining
+accessibility evidence and release gates.

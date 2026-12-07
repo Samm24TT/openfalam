@@ -89,8 +89,18 @@ dataset, About, and Contribute pages and prepared the
 through branch protection. Main verification, Pages deployment, and live
 checks of all five routes and the canonical snapshot passed.
 
-M4-07 documents the [responsive and accessibility audit](ACCESSIBILITY_REVIEW.md)
-and adds the owner-approved axe checks to Chromium verification. Engineering
-and owner visual review are pending. The regression suite and remaining
-accessibility evidence inform the M4-08 handoff. Official dataset publication
-remains M7 work.
+The owner gave engineering and visual approval for the M4-07
+[responsive and accessibility audit](ACCESSIBILITY_REVIEW.md), including
+the exact axe development dependency. [PR #27](https://github.com/Samm24TT/openfalam/pull/27)
+was squash-merged through branch protection. Main Verify and Pages
+deployment passed, and live checks verified all five routes, assets, and
+the canonical snapshot.
+
+The [M4-08 acceptance review](M4_REVIEW.md) records the completed UI
+capabilities, final test evidence, and M5 content handoff. M4 formal
+closure requires engineering review, owner final acceptance, protected
+merge, and post-merge deployment verification. The canonical dataset
+remains empty. M5 awaits authorization to prepare 100–200 owner-verified
+entries with the approved linguistic and provenance process. The
+[release gates](../TECHNICAL_DEBT.md#m7-release-gates) include the official
+dataset publication and the real-dataset search benchmark.
