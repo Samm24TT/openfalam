@@ -4,6 +4,11 @@ You can contribute through a GitHub issue without writing code or editing JSON.
 The project owner is the linguistic reviewer and final maintainer. The
 dictionary is still in development and the canonical dataset is empty.
 
+The owner and maintainer can also use the
+[blank entry and batch template](LINGUISTIC_ENTRY_TEMPLATE.md) in ordinary text
+or Markdown. The [linguistic workflow](LINGUISTIC_WORKFLOW.md) covers private
+drafts, exact-content approval, and historical identifier review.
+
 ## Submit a proposal
 
 - Use the [new entry form](https://github.com/Samm24TT/openfalam/issues/new?template=new-dictionary-entry.yml)
@@ -61,7 +66,8 @@ maintainer to arrange private discussion if necessary.
 1. **Submit.** The contributor opens an issue using the appropriate form.
 2. **Triage.** The maintainer checks completeness, provenance, and CC0
    eligibility. Incomplete proposals stay open for clarification or are
-   closed with an explanation. Rejected proposals stay outside the dataset.
+   closed with an explanation. Keep private drafts and evidence out of GitHub.
+   Rejected proposals stay outside the dataset.
 3. **Review.** The owner checks the linguistic material against the checklist
    below. Pending proposals stay in issues or PR discussion. For owner-authored
    material, the owner records a self-review checklist and seeks independent
@@ -78,8 +84,9 @@ maintainer to arrange private discussion if necessary.
    **Verify**. [Technical validation](DICTIONARY_VALIDATION.md) checks structure,
    field values, and schema constraints. The owner's review establishes Falam
    accuracy, provenance, and actual verification.
-6. **Merge.** The maintainer merges approved changes through branch protection
-   once the branch is up to date, Verify passes, and conversations are resolved.
+6. **Merge.** The owner authorizes publication of the final content. The
+   maintainer merges through branch protection once the branch is up to date,
+   Verify passes, and conversations are resolved.
 
 ## Linguistic review checklist
 

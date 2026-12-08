@@ -78,4 +78,7 @@ authorization.
 
 Proposed entries go through validation, linguistic review, and provenance
 and licensing review. The project owner personally verifies each entry before
-publication. Drafts remain in issues or pull requests while review is pending.
+publication. Use the [linguistic workflow](docs/LINGUISTIC_WORKFLOW.md) and
+[blank entry template](docs/LINGUISTIC_ENTRY_TEMPLATE.md) for owner-prepared
+batches. Keep private working drafts, private evidence, and personal information
+outside tracked files and public GitHub submissions.
